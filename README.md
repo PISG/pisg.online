@@ -36,7 +36,7 @@ same thing for their own network. Nothing secret is in here, and no one's conver
 * 🕐 **Day, Week, Month, Year** buttons, plus **last week / last month / last year** and a drop-down of every archive.
   Pages for finished weeks, months and years are written once and never touched again.
 * 🌍 **English and French**, one switch (`EN | FR`) that remembers your choice. French pages live under `/fr/`.
-* 🙋 **A page for every person** at `/u/<nick>`: totals, streaks, a 12-month activity calendar, hour and week-hour heatmaps, day-of-week and month charts, rank in each channel, who they talk with most, and a few badges. Nicks are clickable in the rankings. Counts only: no message text, no hostmask.
+* 🙋 **A page for every person** at `/u/<nick>`: totals, streaks, a 12-month activity calendar, hour and week-hour heatmaps, day-of-week and month charts, rank in each channel, who they talk with most, and a few badges. Badges (👑 top of a channel, 🔥 on fire, 🎖️ veteran, 🦉 night owl, 🔗 link sharer…) also show next to nicks in the rankings and on the relation map. Nicks are clickable in the rankings, the top cards, the relation map and the sentences of the page. Counts only: no message text, no hostmask.
 * 🔒 **Privacy first**: no cookies, no analytics, nothing loaded from a third party, a clear policy page, an opt-out file.
 * 🤖 **Channels by request**, approved by hand by an op, so the bot never outgrows its connection.
 * 📣 **News in IRC**: new PISG commits and website changes are said in `#pisg`, each with its own tag.

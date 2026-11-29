@@ -71,6 +71,8 @@ French browser is sent to the French page. No cookie is involved.
 characters, hours, a week-by-hour grid, months, lines per active day, first and last day, lines per channel, questions,
 links, smileys, actions, shouting lines, the longest line, and how often their lines start with another person's nick.
 From those the page draws a 12-month calendar, heatmaps, charts, streaks, the rank in each channel and a few badges.
+The same run writes `badges.json` (`<page name>` → badge ids); pisg reads it and shows up to three small icons next to a nick
+in the rankings, the role cards and the relation map. Badges are decided from counts only (see `badge_ids()`).
 Who is who comes from the `<user>` lines of `pisg.cfg` and its includes, so `Nick`, `Nick-` and `Nick_` are one person.
 Nick changes (`A -> B`) are replayed per channel exactly like pisg's `NickTracking`, so the name on a channel page
 is the name of the personal page.
