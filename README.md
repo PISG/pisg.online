@@ -38,6 +38,8 @@ same thing for their own network. Nothing secret is in here, and no one's conver
 * 🌍 **English and French**, one switch (`EN | FR`) that remembers your choice. French pages live under `/fr/`.
 * 🙋 **A page for every person** at `/u/<nick>`: totals, streaks, a 12-month activity calendar, hour and week-hour heatmaps, day-of-week and month charts, rank in each channel, who they talk with most, and a few badges. Badges (👑 top of a channel, 🔥 on fire, 🎖️ veteran, 🦉 night owl, 🔗 link sharer…) also show next to nicks in the rankings and on the relation map. Nicks are clickable in the rankings, the top cards, the relation map and the sentences of the page. Counts only: no message text, no hostmask.
 * 🔒 **Privacy first**: no cookies, no analytics, nothing loaded from a third party, a clear policy page, an opt-out file.
+* 🌗 **The usual kit**: light and dark mode (dark by default) with a sun/moon slider, a skip link, visible keyboard focus, reduced-motion support, a one-time "no cookies" notice, and Privacy, Terms and Cookie pages in French and English.
+* 🪪 **Profile cards**: rest the mouse on a nick for half a second to get a Discord-style card (avatar, badges, lines, rank, top channels).
 * 🤖 **Channels by request**, approved by hand by an op, so the bot never outgrows its connection.
 * 📣 **News in IRC**: new PISG commits and website changes are said in `#pisg`, each with its own tag.
 
@@ -71,6 +73,7 @@ files; nothing runs when someone visits. See [docs/ARCHITECTURE.md](docs/ARCHITE
 | Path | What |
 | --- | --- |
 | [`site/index.html`](site/index.html) | Landing page: totals, busiest hours, one row per channel. Reads `channels.json` made by pisg. EN/FR. |
+| [`site/terms.html`](site/terms.html), [`site/cookies.html`](site/cookies.html) | Terms of use and cookie / local storage policy, FR and EN, same style as the privacy page. |
 | [`site/privacy.html`](site/privacy.html) | The privacy policy page (FR and EN in one file), written for Quebec's Law 25. **Rewrite it for your own site.** |
 | [`config/pisg.cfg.example`](config/pisg.cfg.example) | The pisg configuration: theme, languages, includes, ZNC and Eggdrop channels. |
 | [`config/apache.conf.example`](config/apache.conf.example) | Virtual host: clean URLs, `/fr/`, `/u/`, security headers. |

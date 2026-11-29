@@ -110,3 +110,22 @@ X-Content-Type-Options: nosniff
 
 `img-src https:` is there only because people may choose a profile picture hosted elsewhere. Remove `https:` if you
 host every picture yourself.
+
+## The kit and the profile card
+
+`layout/sitekit.css` and `layout/sitekit.js` (in PISG) give every page the usual kit of a public site:
+
+* **Light / dark**: `html[data-theme="dark"|"light"]` sets the palette variables of the `modern` theme. A one-line script in
+  the `<head>` applies the stored choice before the page is drawn; without a choice the site is **dark**. The slider is added
+  next to the language switch. Stored in `localStorage["pisg-theme"]`.
+* **Keyboard and screen readers**: a skip link, visible focus outlines, `prefers-reduced-motion`, and an `aria-describedby`
+  hint on links that open in a new tab.
+* **Notice**: one "no cookies, no tracking" bar, shown once (`localStorage["pisg-notice"]`), linking to `cookies` and `privacy`.
+* **Profile card**: links to a personal page carry `class="pu"`. Resting the mouse on one for 0.5 s (or focusing it with the
+  keyboard) loads `u/<name>.json` (a few hundred bytes written by `pisg-users.py`: counts, rank and badges, never text) and
+  shows a card. `Escape` closes it; touch screens do not open it.
+* **Badges** are defined once, in `sitekit.js`; `pisg-users.py` only writes their ids.
+
+Generated pages inline the two files; static pages (`index`, `privacy`, `terms`, `cookies`) load `kit/sitekit.css|js`, which the
+cron job copies into the output folder. The static pages carry their own `<head>` snippet for the theme, the generated pages get
+theirs from `Pisg::HTMLGenerator`.

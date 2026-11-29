@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<script>(function(){var t=null;try{t=localStorage.getItem('pisg-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+<link rel="stylesheet" href="kit/sitekit.css">
+<title>Conditions / Terms - pisg.online</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #171b21; --muted: #59626d; --line: #e0e3e8; --line2: #c6ccd4; --hover: #eceff3; --mark: #2a78d6;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1318; --surface: #171c23; --fg: #e8ebef; --muted: #98a2ae; --line: #252c35; --line2: #38414c; --hover: #1b2129; --mark: #3987e5; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 18px 20px 60px; }
+a { color: var(--mark); }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.top a.home { font: 700 15px var(--mono); color: var(--fg); text-decoration: none; }
+.langs { display: flex; }
+.langs a { padding: 5px 10px; font: 600 13px/1 var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.langs a:last-child { border-radius: 0 6px 6px 0; }
+.langs a.active { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+h1 { margin: 6px 0 4px; font: 700 clamp(24px, 4.4vw, 36px)/1.15 var(--mono); letter-spacing: -.03em; }
+h2 { margin: 34px 0 6px; font: 700 19px/1.3 var(--mono); letter-spacing: -.02em; }
+.updated { color: var(--muted); margin: 0 0 14px; }
+.box { margin: 14px 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--mark); border-radius: 8px; }
+ul { padding-left: 22px; } li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+code { font-family: var(--mono); font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2); color: var(--muted); font-size: 14px; }
+.js article:not(.on) { display: none; }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a class="home" href="./">pisg.online</a>
+  <div class="langs" id="langs" role="group" aria-label="Language / Langue">
+    <a href="#en" data-lang="en" lang="en">EN</a><a href="#fr" data-lang="fr" lang="fr">FR</a>
+  </div>
+</div>
+
+<article id="fr" lang="fr" class="on">
+<h1>Conditions d'utilisation</h1>
+<p class="updated">Dernière mise à jour : 29 novembre 2026</p>
+
+<div class="box"><strong>En bref.</strong> pisg.online publie des statistiques de canaux IRC, produites par le logiciel libre PISG. Le service est gratuit, sans publicité, offert tel quel par une personne bénévole. Ce qui arrive aux renseignements personnels est expliqué dans la <a href="privacy#fr">politique de confidentialité</a>.</div>
+
+<h2>1. Qui s'en occupe</h2>
+<p>Le service est exploité à titre personnel et sans but lucratif par <strong>Seb</strong> (pseudo IRC « Seb »). Pour toute question, écris-lui en message privé sur Undernet ou dans le canal <code>#pisg</code>. Le site n'est pas exploité par le réseau Undernet ni par une entreprise.</p>
+
+<h2>2. Demander un canal</h2>
+<ul>
+<li>Pour obtenir des statistiques pour un canal : <code>/msg pisg !request #canal</code>. Le canal doit être enregistré auprès du service X.</li>
+<li>Chaque demande est <strong>approuvée à la main</strong> par une personne responsable. Elle peut refuser, ou retirer un canal plus tard, par exemple s'il est inactif ou si la place manque.</li>
+<li>Un opérateur du canal peut arrêter le service quand il veut avec <code>!remove</code>. Les journaux déjà enregistrés sont gardés, comme l'explique la politique de confidentialité.</li>
+</ul>
+
+<h2>3. Ce qui est publié</h2>
+<p>Les pages montrent des statistiques tirées des conversations : pseudos, nombres de lignes et de mots, heures d'activité, relations, citations, mots et liens fréquents. Ce que les gens écrivent reste à leur auteur; le site ne s'en sert que pour ces statistiques. Une personne qui ne veut pas apparaître peut demander son retrait (voir la politique de confidentialité).</p>
+
+<h2>4. Profils et images</h2>
+<ul>
+<li>Un profil (<code>!id</code> ou <code>pisginfo</code>) ne doit contenir que des choses que tu as le droit d'utiliser : pas d'image ni de lien illégal, haineux, trompeur ou qui expose quelqu'un d'autre.</li>
+<li>Une image doit être une adresse <code>https</code> qui finit par <code>.png</code>, <code>.jpg</code>, <code>.gif</code> ou <code>.webp</code>.</li>
+<li>Un profil peut être refusé ou supprimé sans préavis s'il enfreint ces règles. Tu peux supprimer le tien en tout temps avec <code>pisgdel</code>.</li>
+</ul>
+
+<h2>5. Accessibilité</h2>
+<p>Le site vise une lecture confortable pour tout le monde : mode clair ou sombre (sombre par défaut), navigation au clavier avec un lien « Passer au contenu » et des contours de focus visibles, respect du réglage « réduire les animations » du système, liens qui s'ouvrent dans un nouvel onglet annoncés aux lecteurs d'écran, textes en français et en anglais. Si quelque chose te bloque, dis-le à Seb sur IRC et on le corrige.</p>
+
+<h2>6. Aucune garantie</h2>
+<p>Les statistiques sont calculées automatiquement toutes les 3 heures à partir de journaux qui peuvent être incomplets (déconnexions du robot, pannes). Elles sont données à titre indicatif, sans garantie d'exactitude ni de disponibilité. Le service peut changer ou s'arrêter.</p>
+
+<h2>7. Logiciel et licences</h2>
+<p>Les statistiques sont produites par <a href="https://github.com/PISG/pisg" rel="noopener" target="_blank">PISG</a>, sous licence GPL-2.0. Les scripts du robot (<a href="https://github.com/PISG/pisg-eggdrop" rel="noopener" target="_blank">pisg-eggdrop</a>) et la configuration de ce site (<a href="https://github.com/PISG/pisg.online" rel="noopener" target="_blank">pisg.online</a>) sont publiés de la même façon.</p>
+
+<h2>8. Modifications et droit applicable</h2>
+<p>Ces conditions peuvent changer; la date en haut de la page indique la dernière version. Elles sont régies par les lois applicables au Québec et les lois fédérales du Canada qui s'y appliquent.</p>
+
+<p>Voir aussi : <a href="privacy#fr">Confidentialité</a> · <a href="cookies#fr">Témoins et stockage local</a></p>
+</article>
+
+<article id="en" lang="en">
+<h1>Terms of use</h1>
+<p class="updated">Last updated: 29 November 2026</p>
+
+<div class="box"><strong>In short.</strong> pisg.online publishes statistics of IRC channels, made by the free software PISG. The service is free, without advertising, offered as it is by a volunteer. What happens to personal information is explained in the <a href="privacy#en">privacy policy</a>.</div>
+
+<h2>1. Who runs this</h2>
+<p>The service is run personally and not for profit by <strong>Seb</strong> (IRC nick "Seb"). For any question, send a private message on Undernet or write in <code>#pisg</code>. The site is not operated by the Undernet network or by a company.</p>
+
+<h2>2. Asking for a channel</h2>
+<ul>
+<li>To get statistics for a channel: <code>/msg pisg !request #channel</code>. The channel must be registered with the X service.</li>
+<li>Every request is <strong>approved by hand</strong> by a person in charge. They may refuse it, or remove a channel later, for example when it is inactive or space runs out.</li>
+<li>A channel operator can stop the service at any time with <code>!remove</code>. Logs already recorded are kept, as the privacy policy explains.</li>
+</ul>
+
+<h2>3. What is published</h2>
+<p>The pages show statistics drawn from conversations: nicks, numbers of lines and words, hours of activity, relationships, quotes, frequent words and links. What people write stays theirs; the site only uses it for these statistics. Someone who does not want to appear can ask to be removed (see the privacy policy).</p>
+
+<h2>4. Profiles and pictures</h2>
+<ul>
+<li>A profile (<code>!id</code> or <code>pisginfo</code>) may only contain things you have the right to use: no picture or link that is illegal, hateful, misleading or that exposes someone else.</li>
+<li>A picture must be an <code>https</code> address ending in <code>.png</code>, <code>.jpg</code>, <code>.gif</code> or <code>.webp</code>.</li>
+<li>A profile may be refused or deleted without notice if it breaks these rules. You can delete yours at any time with <code>pisgdel</code>.</li>
+</ul>
+
+<h2>5. Accessibility</h2>
+<p>The site aims at comfortable reading for everyone: light or dark mode (dark by default), keyboard navigation with a "Skip to content" link and visible focus outlines, respect for the system's "reduce motion" setting, links that open in a new tab announced to screen readers, text in French and English. If something blocks you, tell Seb on IRC and it will be fixed.</p>
+
+<h2>6. No warranty</h2>
+<p>Statistics are computed automatically every 3 hours from logs that may be incomplete (bot disconnections, outages). They are given as information only, with no guarantee of accuracy or availability. The service may change or stop.</p>
+
+<h2>7. Software and licences</h2>
+<p>Statistics are produced by <a href="https://github.com/PISG/pisg" rel="noopener" target="_blank">PISG</a>, under the GPL-2.0 licence. The bot scripts (<a href="https://github.com/PISG/pisg-eggdrop" rel="noopener" target="_blank">pisg-eggdrop</a>) and this site's setup (<a href="https://github.com/PISG/pisg.online" rel="noopener" target="_blank">pisg.online</a>) are published the same way.</p>
+
+<h2>8. Changes and governing law</h2>
+<p>These terms may change; the date at the top shows the latest version. They are governed by the laws applicable in Quebec and the federal laws of Canada that apply there.</p>
+
+<p>See also: <a href="privacy#en">Privacy</a> · <a href="cookies#en">Cookies and local storage</a></p>
+</article>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var KEY = "pisg-lang", root = document.documentElement;
+  var lang = location.hash === "#en" ? "en" : location.hash === "#fr" ? "fr" : "";
+  try { lang = lang || localStorage.getItem(KEY) || ""; } catch (e) {}
+  if (lang !== "en" && lang !== "fr") lang = /^fr/i.test(navigator.language || "") ? "fr" : "en";
+  function show(l, save) {
+    root.classList.add("js"); root.lang = l;
+    ["fr", "en"].forEach(function (k) { document.getElementById(k).classList.toggle("on", k === l); });
+    Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) { a.classList.toggle("active", a.getAttribute("data-lang") === l); });
+    if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); show(a.getAttribute("data-lang"), true); });
+  });
+  show(lang, false);
+})();
+</script>
+<script src="kit/sitekit.js" defer></script>
+</body>
+</html>

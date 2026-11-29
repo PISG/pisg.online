@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<script>(function(){var t=null;try{t=localStorage.getItem('pisg-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+<link rel="stylesheet" href="kit/sitekit.css">
 <title>Confidentialité / Privacy - pisg.online</title>
 <style>
 :root {
@@ -62,7 +64,7 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
 <tr><th>Source</th><th>Renseignements</th></tr>
 <tr><td><strong>Journaux des canaux</strong> (robots IRC présents dans les canaux, notamment <code>pisg</code>)</td><td>Date et heure, pseudo, texte des messages et des actions (<code>/me</code>), sujets du canal, modes, expulsions (qui a expulsé qui, et le motif), changements de pseudo. Pour les arrivées et départs : l'identifiant et le nom d'hôte fournis par le réseau (<code>identifiant@hôte</code>), qui peuvent révéler votre fournisseur d'accès, votre région, voire votre adresse IP. Ce que vous écrivez dans un canal est déjà visible par toutes les personnes qui s'y trouvent.</td></tr>
 <tr><td><strong>Profil facultatif</strong> (commandes <code>!id</code> et <code>pisginfo</code>)</td><td>Pseudo, pseudos regroupés, sexe, adresse d'une image, lien ou courriel, compte du propriétaire du profil. Rien de cela n'est recueilli sans que vous le demandiez.</td></tr>
-<tr><td><strong>Visite du site</strong></td><td>Adresse IP, date, page demandée et navigateur, dans les journaux d'accès du serveur web, conservés environ <strong>14 jours</strong> puis supprimés. Aucun témoin. Votre choix de langue est gardé dans votre navigateur seulement (<code>localStorage</code>) et ne nous est jamais envoyé.</td></tr>
+<tr><td><strong>Visite du site</strong></td><td>Adresse IP, date, page demandée et navigateur, dans les journaux d'accès du serveur web, conservés environ <strong>14 jours</strong> puis supprimés. Aucun témoin. Votre choix de langue, votre choix de thème clair ou sombre et le fait d'avoir vu l'avis sur les témoins sont gardés dans votre navigateur seulement (<code>localStorage</code>) et ne nous sont jamais envoyés (voir la <a href="cookies#fr">politique relative aux témoins</a>).</td></tr>
 </table>
 
 <h2>3. Pourquoi (fins)</h2>
@@ -123,7 +125,7 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
 <tr><th>Source</th><th>Information</th></tr>
 <tr><td><strong>Channel logs</strong> (IRC bots sitting in the channels, notably <code>pisg</code>)</td><td>Date and time, nick, text of messages and actions (<code>/me</code>), channel topics, modes, kicks (who kicked whom, and the reason), nick changes. For joins and parts: the ident and host name given by the network (<code>ident@host</code>), which can reveal your internet provider, your region, even your IP address. What you write in a channel is already visible to everyone in it.</td></tr>
 <tr><td><strong>Optional profile</strong> (<code>!id</code> and <code>pisginfo</code> commands)</td><td>Nick, merged nicks, sex, an image address, a link or e-mail address, the account that owns the profile. None of it is collected unless you ask.</td></tr>
-<tr><td><strong>Visiting the site</strong></td><td>IP address, date, page requested and browser, in the web server's access logs, kept about <strong>14 days</strong> and then deleted. No cookies. Your language choice is kept in your browser only (<code>localStorage</code>) and is never sent to us.</td></tr>
+<tr><td><strong>Visiting the site</strong></td><td>IP address, date, page requested and browser, in the web server's access logs, kept about <strong>14 days</strong> and then deleted. No cookies. Your language, your light or dark choice and the fact that you saw the cookie notice are kept in your browser only (<code>localStorage</code>) and are never sent to us (see the <a href="cookies#en">cookie policy</a>).</td></tr>
 </table>
 
 <h2>3. Why (purposes)</h2>
@@ -191,5 +193,6 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
   show(lang, false);
 })();
 </script>
+<script src="kit/sitekit.js" defer></script>
 </body>
 </html>

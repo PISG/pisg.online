@@ -1,6 +1,7 @@
 # One run every three hours, never two at once (flock), gentle on the server (nice/ionice):
+#   0. copy the kit (theme switch, notice, profile cards) next to the pages
 #   1. merge nicks that share an authenticated host        (scripts/pisg-autoalias.py)
 #   2. cut the logs into day/week/month/year + archives    (scripts/pisg-periods.py)
 #   3. generate every page                                 (./pisg)
 #   4. one personal page per person                        (scripts/pisg-users.py)
-5 */3 * * * flock -n /tmp/pisg-run.lock nice -n 10 ionice -c3 sh -c 'cd /home/USER/pisg && python3 scripts/pisg-autoalias.py --logdir /srv/pisg/logs --manual pisg.cfg --manual users.cfg --out aliases.auto.cfg && python3 scripts/pisg-periods.py && ./pisg && PISG_BASE_URL=/pisg PISG_SITE_NAME=stats.example.org python3 scripts/pisg-users.py' >> /home/USER/pisg/pisg_cron.log 2>&1
+5 */3 * * * flock -n /tmp/pisg-run.lock nice -n 10 ionice -c3 sh -c 'cd /home/USER/pisg && mkdir -p output/kit && cp layout/sitekit.css layout/sitekit.js output/kit/ && python3 scripts/pisg-autoalias.py --logdir /srv/pisg/logs --manual pisg.cfg --manual users.cfg --out aliases.auto.cfg && python3 scripts/pisg-periods.py && ./pisg && PISG_BASE_URL=/pisg PISG_SITE_NAME=stats.example.org python3 scripts/pisg-users.py' >> /home/USER/pisg/pisg_cron.log 2>&1
