@@ -116,12 +116,11 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
 .langs a:last-child { border-radius: 0 6px 6px 0; }
 .langs a:hover { background: var(--hover); }
 .langs a.active, .langs a.active:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-dl.cmds { display: grid; grid-template-columns: minmax(0, 27rem) 1fr; gap: 6px 28px; margin: 6px 0 22px; }
-dl.cmds dt { margin: 0; padding-top: 6px; border-top: 1px solid var(--line); }
-dl.cmds dd { margin: 0; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); }
-dl.cmds code { font-family: var(--mono); font-size: 13px; color: var(--fg); overflow-wrap: anywhere; }
-@media (max-width: 760px) { dl.cmds { grid-template-columns: 1fr; gap: 0; } dl.cmds dd { border-top: 0; padding: 2px 0 10px; } }
-#commands h3 { margin: 26px 0 4px; font-size: 16px; }
+.qcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 10px 0 0; }
+.qc, .qc:link, .qc:visited { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }
+.qc:hover { border-color: var(--fg); }
+.qc code { display: inline-block; max-width: 100%; margin-bottom: 6px; font-weight: 600; overflow-wrap: anywhere; }
+.qc span { display: block; color: var(--muted); font-size: 13.5px; }
 .notice { margin: 8px 0 0; }
 </style>
 </head>
@@ -161,45 +160,15 @@ dl.cmds code { font-family: var(--mono); font-size: 13px; color: var(--fg); over
   <noscript><div class="msg">This page needs JavaScript to list the channels. / Cette page a besoin de JavaScript pour lister les canaux.</div></noscript>
 
   <section id="commands">
-    <h2 data-t="cmdTitle">Commands: your profile, your avatar, your channel</h2>
-    <p class="intro" data-t="cmdIntro">Everything is done in IRC, on Undernet, by typing a command to a bot. Your profile is picked up by the next statistics run (every 3 hours).</p>
-
-    <h3 data-t="cmdProfileH">Your profile and avatar</h3>
-    <p class="intro" data-t="cmdProfileNote">Send these to <b>OhCanada</b> in a private message. You must be logged in to X (or have usermode +x), so the bot knows the profile is yours. It belongs to your account, so changing nick is fine.</p>
-    <dl class="cmds">
-      <dt><code>/msg OhCanada pisginfo &lt;nick&gt; [male|female] [picture-url] [link]</code></dt>
-      <dd data-t="cmdInfo">Set your profile: your sex, your avatar and a link. The picture must be an https address ending in .png, .jpg, .gif or .webp.</dd>
-      <dt><code>/msg OhCanada pisgmerge &lt;name&gt;</code></dt>
-      <dd data-t="cmdMerge">Count the nick you are using now as yours, under &lt;name&gt;. Do it with each of your nicks.</dd>
-      <dt><code>/msg OhCanada pisgunmerge &lt;nick&gt;</code></dt>
-      <dd data-t="cmdUnmerge">Stop counting &lt;nick&gt; as yours.</dd>
-      <dt><code>/msg OhCanada pisgshow [name]</code></dt>
-      <dd data-t="cmdShow">Show a profile: yours, or the one of &lt;name&gt;.</dd>
-      <dt><code>/msg OhCanada pisgdel</code></dt>
-      <dd data-t="cmdDel">Delete your profile. Your avatar, link and merged nicks disappear at the next run.</dd>
-      <dt><code>/msg OhCanada pisghelp [command]</code></dt>
-      <dd data-t="cmdHelp">What each command does.</dd>
-    </dl>
-
-    <h3 data-t="cmdIdH">The guided way, in #pisg</h3>
-    <dl class="cmds">
-      <dt><code>!id</code></dt>
-      <dd data-t="cmdId">In #pisg: the bot asks you, in private, for your nick, other nicks, avatar, sex and link. An op approves the answers.</dd>
-      <dt><code>!pisg</code></dt>
-      <dd data-t="cmdPisg">In #pisg: the short list of commands.</dd>
-    </dl>
-
-    <h3 data-t="cmdChanH">Your channel</h3>
-    <dl class="cmds">
-      <dt><code>/msg pisg !request #channel</code></dt>
-      <dd data-t="cmdReq">Ask for statistics for your channel. It must be registered with X. A person approves each request by hand.</dd>
-      <dt><code>!stats</code></dt>
-      <dd data-t="cmdChStats">In a channel the bot is in: the address of that channel's statistics.</dd>
-      <dt><code>!remove</code></dt>
-      <dd data-t="cmdRemove">For channel ops: the bot leaves and the statistics stop. Logs already recorded are kept.</dd>
-    </dl>
-
-    <p class="notice" data-t="how">Personal pages: <code>/undernet/u/yournick</code> (20 lines needed). Rest the mouse on a nick for half a second to see a profile card.</p>
+    <h2 data-t="cmdTitle">Commands</h2>
+    <p class="intro" data-t="cmdIntro">Everything is done in IRC, on Undernet, with the bot pisg.</p>
+    <div class="qcs">
+      <a class="qc" href="commands#channel"><code>/msg pisg !request #channel</code><span data-t="cmdReq">Ask for statistics for your channel.</span></a>
+      <a class="qc" href="commands#profile"><code>/msg pisg pisginfo &lt;nick&gt; male|female &lt;avatar-url&gt;</code><span data-t="cmdInfo">Set your sex and your avatar.</span></a>
+      <a class="qc" href="commands#profile"><code>/msg pisg pisgbio &lt;text&gt;</code><span data-t="cmdBio">A short bio on your page.</span></a>
+      <a class="qc" href="commands#profile"><code>/msg pisg pisgname &lt;nick&gt;</code><span data-t="cmdName">Pick the nick the stats show for you.</span></a>
+    </div>
+    <p style="margin-top:14px"><a class="btn" href="commands" data-t="cmdAll">All commands &rarr;</a></p>
   </section>
 
   <footer><span data-t="footer">Statistics generated by</span> <a href="https://github.com/PISG/pisg">pisg</a> &middot; <a href="privacy" data-t="privacy">Privacy and personal data</a> &middot; <a href="terms" data-t="terms">Terms of use</a> &middot; <a href="cookies" data-t="cookies">Cookies and local storage</a>
@@ -219,25 +188,10 @@ var TEXT = {
     night: "night 0–5", morning: "morning 6–11", afternoon: "afternoon 12–17", evening: "evening 18–23",
     people: "Who talks most",
     peopleIntro: "The five busiest people in each channel (bots left out where pisg knows them), with their share of the line count shown against the busiest of the five.",
-    how: "Personal pages: /undernet/u/yournick (20 lines needed). Rest the mouse on a nick for half a second to see a profile card.",
     terms: "Terms of use", cookies: "Cookies and local storage",
-    cmdTitle: "Commands: your profile, your avatar, your channel",
-    cmdIntro: "Everything is done in IRC, on Undernet, by typing a command to a bot. Your profile is picked up by the next statistics run (every 3 hours).",
-    cmdProfileH: "Your profile and avatar",
-    cmdProfileNote: "Send these to OhCanada in a private message. You must be logged in to X (or have usermode +x), so the bot knows the profile is yours. It belongs to your account, so changing nick is fine.",
-    cmdInfo: "Set your profile: your sex, your avatar and a link. The picture must be an https address ending in .png, .jpg, .gif or .webp.",
-    cmdMerge: "Count the nick you are using now as yours, under <name>. Do it with each of your nicks.",
-    cmdUnmerge: "Stop counting <nick> as yours.",
-    cmdShow: "Show a profile: yours, or the one of <name>.",
-    cmdDel: "Delete your profile. Your avatar, link and merged nicks disappear at the next run.",
-    cmdHelp: "What each command does.",
-    cmdIdH: "The guided way, in #pisg",
-    cmdId: "In #pisg: the bot asks you, in private, for your nick, other nicks, avatar, sex and link. An op approves the answers.",
-    cmdPisg: "In #pisg: the short list of commands.",
-    cmdChanH: "Your channel",
-    cmdReq: "Ask for statistics for your channel. It must be registered with X. A person approves each request by hand.",
-    cmdChStats: "In a channel the bot is in: the address of that channel's statistics.",
-    cmdRemove: "For channel ops: the bot leaves and the statistics stop. Logs already recorded are kept.",
+    cmdTitle: "Commands", cmdIntro: "Everything is done in IRC, on Undernet, with the bot pisg. Click a card for the details.",
+    cmdReq: "Ask for statistics for your channel.", cmdInfo: "Set your sex and your avatar.", cmdBio: "A short bio on your page.",
+    cmdName: "Pick the nick the stats show for you.", cmdAll: "All commands →",
     privacy: "Privacy and personal data", notice: "The channels listed here are logged by a bot. The logs are used only for these public statistics. See the privacy policy.",
     footer: "Statistics generated by", loading: "Loading channels…",
     heroLines: "{n} lines", heroIn: " in ", heroChan1: "{n} channel", heroChanN: "{n} channels", heroUpTo: ", up to ", heroDays: "{n} days", heroHist: " of history",
@@ -259,25 +213,10 @@ var TEXT = {
     night: "nuit 0–5", morning: "matin 6–11", afternoon: "après-midi 12–17", evening: "soir 18–23",
     people: "Qui parle le plus",
     peopleIntro: "Les cinq personnes les plus actives de chaque canal (sans les bots que pisg connaît), avec leur part du nombre de lignes comparée à la plus active des cinq.",
-    how: "Pages personnelles : /undernet/u/votrepseudo (20 lignes requises). Laissez la souris une demi-seconde sur un pseudo pour voir sa carte de profil.",
     terms: "Conditions d'utilisation", cookies: "Témoins et stockage local",
-    cmdTitle: "Commandes : votre profil, votre avatar, votre canal",
-    cmdIntro: "Tout se fait dans IRC, sur Undernet, en tapant une commande à un robot. Votre profil est pris en compte à la prochaine mise à jour des statistiques (toutes les 3 heures).",
-    cmdProfileH: "Votre profil et votre avatar",
-    cmdProfileNote: "Envoyez-les à OhCanada en message privé. Vous devez être connecté à X (ou avoir le mode +x), pour que le robot sache que le profil est le vôtre. Il appartient à votre compte, donc changer de pseudo n'est pas un problème.",
-    cmdInfo: "Régler votre profil : votre sexe, votre avatar et un lien. L'image doit être une adresse https qui finit par .png, .jpg, .gif ou .webp.",
-    cmdMerge: "Compter le pseudo que vous utilisez en ce moment comme le vôtre, sous <nom>. À faire avec chacun de vos pseudos.",
-    cmdUnmerge: "Ne plus compter <pseudo> comme le vôtre.",
-    cmdShow: "Afficher un profil : le vôtre, ou celui de <nom>.",
-    cmdDel: "Supprimer votre profil. Votre avatar, votre lien et vos pseudos regroupés disparaissent à la prochaine mise à jour.",
-    cmdHelp: "Ce que fait chaque commande.",
-    cmdIdH: "La façon guidée, dans #pisg",
-    cmdId: "Dans #pisg : le robot vous pose des questions en privé (pseudo, autres pseudos, avatar, sexe, lien). Un op approuve les réponses.",
-    cmdPisg: "Dans #pisg : la liste courte des commandes.",
-    cmdChanH: "Votre canal",
-    cmdReq: "Demander des statistiques pour votre canal. Il doit être enregistré auprès de X. Une personne approuve chaque demande à la main.",
-    cmdChStats: "Dans un canal où est le robot : l'adresse des statistiques de ce canal.",
-    cmdRemove: "Pour les ops du canal : le robot part et les statistiques s'arrêtent. Les journaux déjà enregistrés sont gardés.",
+    cmdTitle: "Commandes", cmdIntro: "Tout se fait dans IRC, sur Undernet, avec le robot pisg. Cliquez une carte pour les détails.",
+    cmdReq: "Demander des statistiques pour votre canal.", cmdInfo: "Régler votre sexe et votre avatar.", cmdBio: "Une courte bio sur votre page.",
+    cmdName: "Choisir le pseudo que les stats affichent pour vous.", cmdAll: "Toutes les commandes →",
     privacy: "Confidentialité et données personnelles", notice: "Les canaux listés ici sont enregistrés par un robot. Les journaux servent uniquement à ces statistiques publiques. Voir la politique de confidentialité.",
     footer: "Statistiques générées par", loading: "Chargement des canaux…",
     heroLines: "{n} lignes", heroIn: " dans ", heroChan1: "{n} canal", heroChanN: "{n} canaux", heroUpTo: ", jusqu’à ", heroDays: "{n} jours", heroHist: " d’historique",

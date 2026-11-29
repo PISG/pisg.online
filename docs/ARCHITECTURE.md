@@ -129,3 +129,18 @@ host every picture yourself.
 Generated pages inline the two files; static pages (`index`, `privacy`, `terms`, `cookies`) load `kit/sitekit.css|js`, which the
 cron job copies into the output folder. The static pages carry their own `<head>` snippet for the theme, the generated pages get
 theirs from `Pisg::HTMLGenerator`.
+
+## The front page and the commands page
+
+* `site/home.html` (served at `/`) reads `channels.json` (pisg) and `overview.json` (`pisg-users.py`): totals, a 24-hour chart, the last
+  30 days, the weekdays and the ten most active people. Hours follow pisg's `TimeOffset`, so they match the channel pages.
+* `site/commands.html` (`/undernet/commands`) has one card per command; the cards for `pisginfo`, `pisgbio`, `pisgmerge`, `pisgname`
+  and `!request` have inputs and options (sex chips, avatar and link fields with a live check) and build the command to copy.
+* The profile commands are served by the **`pisg`** bot (`pisg-profile.tcl` in [pisg-eggdrop](https://github.com/PISG/pisg-eggdrop)),
+  never by another bot of the network. They write `/srv/pisg/users.cfg`, which `pisg.cfg` includes.
+
+## Which name is displayed
+
+* Nicks that share an X account are merged by `pisg-autoalias.py` over **all** channel logs, and the group is shown under its busiest nick.
+* A person with a profile is shown under the nick of the profile; `pisgname <nick>` picks another of their merged nicks.
+* Nick changes in a channel (`A -> B`) are followed by pisg itself (`NickTracking`), which keeps the first nick of the chain.
