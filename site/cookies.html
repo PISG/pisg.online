@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <script>(function(){var t=null;try{t=localStorage.getItem('pisg-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
-<link rel="stylesheet" href="kit/sitekit.css">
+<link rel="stylesheet" href="/undernet/kit/sitekit.css">
 <title>Témoins / Cookies - pisg.online</title>
 <style>
 :root {
@@ -39,16 +39,50 @@ th { color: var(--muted); font-weight: 600; }
 code { font-family: var(--mono); font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
 footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2); color: var(--muted); font-size: 14px; }
 .js article:not(.on) { display: none; }
+
+/* the bar every page of the site shares: main site > network > this page, and the links that matter */
+html[lang="fr"] .en { display: none; }
+html:not([lang="fr"]) .fr { display: none; }
+html[data-theme="dark"]  { --accent: #3987e5; --accent-fg: #0b1016; }
+html[data-theme="light"] { --accent: #1f5fb4; --accent-fg: #ffffff; }
+.bar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px); }
+.bar > div { max-width: 1120px; margin: 0 auto; padding: 9px 24px; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.bar .brand { display: flex; align-items: center; gap: 9px; font: 700 15px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: -.01em; text-decoration: none; color: var(--fg); }
+.bar .brand i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: var(--accent); color: var(--accent-fg); font-style: normal; font-size: 13px; }
+.bar .sep { color: var(--muted); font-size: 18px; line-height: 1; opacity: .7; }
+.bar .net, .bar .net:link, .bar .net:visited { padding: 4px 10px; border: 1px solid var(--line2); border-radius: 999px; color: var(--fg); font-weight: 600; font-size: 14px; text-decoration: none; }
+.bar a.net:hover { background: var(--hover); }
+.bar .cur { padding: 4px 10px; border-radius: 999px; background: var(--hover); font-weight: 650; font-size: 14px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: 14px; flex: 1; }
+.bar nav a, .bar nav a:link, .bar nav a:visited { padding: 6px 11px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+.bar nav a:hover, .bar nav a[aria-current] { background: var(--hover); color: var(--fg); }
+.bar .tools { display: flex; align-items: center; margin-left: auto; }
+.bar .langs { display: flex; align-items: center; }
+.bar .langs a, .bar .langs a:link, .bar .langs a:visited { padding: 5px 10px; font: 600 13px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.bar .langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.bar .langs a:last-child { border-radius: 0 6px 6px 0; }
+.bar .langs a:hover { background: var(--hover); }
+.bar .langs a.active, .bar .langs a.active:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+@media (max-width: 700px) { .bar nav { order: 3; flex-basis: 100%; margin-left: 0; } .bar > div { padding: 9px 16px; } }
 </style>
 </head>
 <body>
-<main>
-<div class="top">
-  <a class="home" href="./">pisg.online</a>
-  <div class="langs" id="langs" role="group" aria-label="Language / Langue">
-    <a href="#en" data-lang="en" lang="en">EN</a><a href="#fr" data-lang="fr" lang="fr">FR</a>
+<div class="bar"><div>
+  <a class="brand" href="/" title="pisg.online"><i aria-hidden="true">&#9638;</i>pisg.online</a><span class="sep" aria-hidden="true">&rsaquo;</span><span class="cur" aria-current="page"><span class="en">Cookies</span><span class="fr">Témoins</span></span>
+  <nav aria-label="Main">
+    <a href="/undernet/"><span class="en">Undernet</span><span class="fr">Undernet</span></a>
+    <a href="/commands"><span class="en">Commands</span><span class="fr">Commandes</span></a>
+    <a href="https://pisg.github.io" rel="noopener" target="_blank"><span class="en">Docs</span><span class="fr">Documentation</span></a>
+    <a href="https://github.com/PISG" rel="noopener" target="_blank"><span class="en">GitHub</span><span class="fr">GitHub</span></a>
+  </nav>
+  <div class="tools">
+    <div class="langs" id="langs" role="group" aria-label="Language / Langue">
+      <a href="#" data-lang="en" lang="en" title="English">EN</a><a href="#" data-lang="fr" lang="fr" title="Français">FR</a>
+    </div>
   </div>
-</div>
+</div></div>
+
+<main>
 
 <article id="fr" lang="fr" class="on">
 <h1>Politique relative aux témoins et au stockage local</h1>
@@ -140,6 +174,6 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
   show(lang, false);
 })();
 </script>
-<script src="kit/sitekit.js" defer></script>
+<script src="/undernet/kit/sitekit.js" defer></script>
 </body>
 </html>

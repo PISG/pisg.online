@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <script>(function(){var t=null;try{t=localStorage.getItem('pisg-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
-<link rel="stylesheet" href="kit/sitekit.css">
+<link rel="stylesheet" href="/undernet/kit/sitekit.css">
 <title>Confidentialité / Privacy - pisg.online</title>
 <style>
 :root {
@@ -39,16 +39,50 @@ th { color: var(--muted); font-weight: 600; }
 code { font-family: var(--mono); font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
 footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2); color: var(--muted); font-size: 14px; }
 .js article:not(.on) { display: none; }
+
+/* the bar every page of the site shares: main site > network > this page, and the links that matter */
+html[lang="fr"] .en { display: none; }
+html:not([lang="fr"]) .fr { display: none; }
+html[data-theme="dark"]  { --accent: #3987e5; --accent-fg: #0b1016; }
+html[data-theme="light"] { --accent: #1f5fb4; --accent-fg: #ffffff; }
+.bar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px); }
+.bar > div { max-width: 1120px; margin: 0 auto; padding: 9px 24px; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.bar .brand { display: flex; align-items: center; gap: 9px; font: 700 15px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: -.01em; text-decoration: none; color: var(--fg); }
+.bar .brand i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: var(--accent); color: var(--accent-fg); font-style: normal; font-size: 13px; }
+.bar .sep { color: var(--muted); font-size: 18px; line-height: 1; opacity: .7; }
+.bar .net, .bar .net:link, .bar .net:visited { padding: 4px 10px; border: 1px solid var(--line2); border-radius: 999px; color: var(--fg); font-weight: 600; font-size: 14px; text-decoration: none; }
+.bar a.net:hover { background: var(--hover); }
+.bar .cur { padding: 4px 10px; border-radius: 999px; background: var(--hover); font-weight: 650; font-size: 14px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: 14px; flex: 1; }
+.bar nav a, .bar nav a:link, .bar nav a:visited { padding: 6px 11px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+.bar nav a:hover, .bar nav a[aria-current] { background: var(--hover); color: var(--fg); }
+.bar .tools { display: flex; align-items: center; margin-left: auto; }
+.bar .langs { display: flex; align-items: center; }
+.bar .langs a, .bar .langs a:link, .bar .langs a:visited { padding: 5px 10px; font: 600 13px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.bar .langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.bar .langs a:last-child { border-radius: 0 6px 6px 0; }
+.bar .langs a:hover { background: var(--hover); }
+.bar .langs a.active, .bar .langs a.active:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+@media (max-width: 700px) { .bar nav { order: 3; flex-basis: 100%; margin-left: 0; } .bar > div { padding: 9px 16px; } }
 </style>
 </head>
 <body>
-<main>
-<div class="top">
-  <a class="home" href="./">pisg.online</a>
-  <div class="langs" id="langs" role="group" aria-label="Language / Langue">
-    <a href="#en" data-lang="en" lang="en">EN</a><a href="#fr" data-lang="fr" lang="fr">FR</a>
+<div class="bar"><div>
+  <a class="brand" href="/" title="pisg.online"><i aria-hidden="true">&#9638;</i>pisg.online</a><span class="sep" aria-hidden="true">&rsaquo;</span><span class="cur" aria-current="page"><span class="en">Privacy</span><span class="fr">Confidentialité</span></span>
+  <nav aria-label="Main">
+    <a href="/undernet/"><span class="en">Undernet</span><span class="fr">Undernet</span></a>
+    <a href="/commands"><span class="en">Commands</span><span class="fr">Commandes</span></a>
+    <a href="https://pisg.github.io" rel="noopener" target="_blank"><span class="en">Docs</span><span class="fr">Documentation</span></a>
+    <a href="https://github.com/PISG" rel="noopener" target="_blank"><span class="en">GitHub</span><span class="fr">GitHub</span></a>
+  </nav>
+  <div class="tools">
+    <div class="langs" id="langs" role="group" aria-label="Language / Langue">
+      <a href="#" data-lang="en" lang="en" title="English">EN</a><a href="#" data-lang="fr" lang="fr" title="Français">FR</a>
+    </div>
   </div>
-</div>
+</div></div>
+
+<main>
 
 <article id="fr" lang="fr" class="on">
 <h1>Politique de confidentialité</h1>
@@ -71,7 +105,8 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
 <p>Un seul but : produire les statistiques publiques des canaux (activité, heures de pointe, qui parle à qui, mots les plus utilisés, etc.) et les pages d'archives. Aucune autre utilisation, aucun profilage, aucune décision automatisée à votre sujet, aucune publicité, aucune vente.</p>
 
 <h2>4. Ce qui est publié</h2>
-<p>Les pages de <a href="./">pisg.online/undernet</a> sont <strong>publiques</strong>. Elles montrent des pseudos, des nombres de lignes et de mots, des heures d'activité, des relations (qui parle à qui), des citations tirées de messages, des mots et liens fréquents, les sujets des canaux et les expulsions. <strong>Elles ne montrent pas</strong> les <code>identifiant@hôte</code>. Les pages peuvent être indexées par des moteurs de recherche. Les statistiques sont cumulatives : elles restent en ligne et sont recalculées toutes les 3 heures.</p>
+<p>Les pages de <a href="/undernet/">pisg.online/undernet</a> sont <strong>publiques</strong>. Elles montrent des pseudos, des nombres de lignes et de mots, des heures d'activité, des relations (qui parle à qui), des citations tirées de messages, des mots et liens fréquents, les sujets des canaux et les expulsions. <strong>Elles ne montrent pas</strong> les <code>identifiant@hôte</code>. Les pages peuvent être indexées par des moteurs de recherche. Les statistiques sont cumulatives : elles restent en ligne et sont recalculées toutes les 3 heures.</p>
+<p>La page du réseau montre aussi les canaux les plus fréquentés d'Undernet (nom, nombre de personnes et sujet), tirés de la liste publique du serveur IRC, sans les canaux privés ou secrets. Cette liste ne contient aucun renseignement sur des personnes et n'est pas conservée au-delà de sa dernière version.</p>
 <p><strong>Pages personnelles</strong> (<code>pisg.online/undernet/u/pseudo</code>) : toute personne ayant écrit au moins 20 lignes a une page qui regroupe ses pseudos (y compris ceux qui partagent un même compte Undernet authentifié) : nombre de lignes et de mots, jours actifs et séries de jours, première et dernière apparition, calendrier d'activité, activité par heure, par jour de la semaine et par mois, canaux fréquentés avec le rang dans chacun, nombre de questions, de liens et de binettes, les pseudos auxquels la personne s'adresse le plus (lignes qui commencent par leur pseudo), et des badges (petites icônes à côté du pseudo) calculés à partir de ces compteurs. La page ne <strong>nomme</strong> que les pseudos que la personne a elle-même déclarés (profil), jamais ceux regroupés automatiquement, et n'affiche aucun hôte ni message. Elle porte la directive <code>noindex</code> et il n'existe pas de liste de ces pages. Pour retirer la vôtre, demandez le retrait des statistiques (section 7) : la page disparaît au calcul suivant.</p>
 <p><strong>Ajout d'un canal :</strong> le robot ne rejoint un canal qu'après approbation manuelle d'un opérateur, à la suite d'une demande <code>!request</code>.</p>
 
@@ -132,7 +167,8 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
 <p>One purpose: to produce the public statistics of the channels (activity, busiest hours, who talks to whom, most-used words, and so on) and the archive pages. No other use, no profiling, no automated decision about you, no advertising, no sale.</p>
 
 <h2>4. What is published</h2>
-<p>The pages at <a href="./">pisg.online/undernet</a> are <strong>public</strong>. They show nicks, numbers of lines and words, hours of activity, relationships (who talks to whom), quotes taken from messages, frequent words and links, channel topics and kicks. They <strong>do not show</strong> <code>ident@host</code>. Search engines may index the pages. The statistics are cumulative: they stay online and are recalculated every 3 hours.</p>
+<p>The pages at <a href="/undernet/">pisg.online/undernet</a> are <strong>public</strong>. They show nicks, numbers of lines and words, hours of activity, relationships (who talks to whom), quotes taken from messages, frequent words and links, channel topics and kicks. They <strong>do not show</strong> <code>ident@host</code>. Search engines may index the pages. The statistics are cumulative: they stay online and are recalculated every 3 hours.</p>
+<p>The network page also shows the busiest channels of Undernet (name, number of people and topic), taken from the IRC server's public channel list, without private or secret channels. That list holds no information about people and only its latest version is kept.</p>
 <p><strong>Personal pages</strong> (<code>pisg.online/undernet/u/nick</code>): anyone who has written at least 20 lines has a page that groups their nicks (including those sharing the same authenticated Undernet account): lines and words, active days and streaks, first and last seen, an activity calendar, activity by hour, by day of the week and by month, channels with the rank in each, counts of questions, links and smileys, and the nicks the person addresses most (lines that start with their nick), and badges (small icons next to the nick) computed from those counts. The page only <strong>names</strong> the nicks the person declared themself (profile), never those merged automatically, and shows no host and no message. It carries <code>noindex</code> and there is no list of these pages. To remove yours, ask for removal from the statistics (section 7): the page disappears at the next update.</p>
 <p><strong>Adding a channel:</strong> the bot joins a channel only after an operator approves it by hand, following a <code>!request</code>.</p>
 
@@ -172,7 +208,7 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
 <p>This policy may change; the date at the top shows the last update.</p>
 </article>
 
-<footer><a href="./">pisg.online/undernet</a></footer>
+<footer><a href="/undernet/">pisg.online/undernet</a></footer>
 </main>
 <script>
 (function () {
@@ -193,6 +229,6 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2)
   show(lang, false);
 })();
 </script>
-<script src="kit/sitekit.js" defer></script>
+<script src="/undernet/kit/sitekit.js" defer></script>
 </body>
 </html>

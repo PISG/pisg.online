@@ -144,3 +144,24 @@ theirs from `Pisg::HTMLGenerator`.
 * Nicks that share an X account are merged by `pisg-autoalias.py` over **all** channel logs, and the group is shown under its busiest nick.
 * A person with a profile is shown under the nick of the profile; `pisgname <nick>` picks another of their merged nicks.
 * Nick changes in a channel (`A -> B`) are followed by pisg itself (`NickTracking`), which keeps the first nick of the chain.
+
+## Getting around: no dead ends
+
+* **The bar** on every page shows where you are: `pisg.online › Undernet › #channel` (main site, network page, channel), then
+  the links that matter (Commands, Docs, GitHub). Generated pages get it from the options `SiteHome="/"`, `NetworkName="Undernet"`
+  and `NavLinks="Commands|/commands|Commandes Docs|https://pisg.github.io|Documentation GitHub|https://github.com/PISG"`
+  (`Label|address|French label`, spaces in a label written as `_`). The same links end every page.
+* **Periods without a page are not links.** The day / week / month / year buttons read `periods.json`; one that has no page is shown
+  greyed, not as a dead link.
+* **Capitals do not matter**: `/undernet/Quit` redirects to `/undernet/quit` (Apache rule, see `config/apache.conf.example`).
+* **The legal pages and the commands page live at the site root** (`/privacy`, `/terms`, `/cookies`, `/commands`); the old addresses
+  under `/undernet/` redirect there. `PrivacyUrl="/privacy"` makes every footer point at them.
+* A crawl of the site (every internal link, from the front page) is part of checking a release: it should find nothing but 200s.
+
+## Popular channels of the whole network
+
+`pisg-netlist.tcl` ([pisg-eggdrop](https://github.com/PISG/pisg-eggdrop)) sends `LIST >40` to the IRC server once an hour and keeps
+the busiest 60 channels: name, number of people, topic. Adult or spam words and an exclusion file keep unwanted channels out;
+topics are shown as plain text. `pisg-users.py` (with `PISG_NETLIST=/srv/pisg/network-list.json`) copies the file to
+`network.json`, which the network page and the front page show, with a *Stats* button for channels that have a page and a
+*Request stats* button (copies `/msg pisg !request #channel`) for the others.

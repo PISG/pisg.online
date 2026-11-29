@@ -146,16 +146,51 @@ footer .legal { display: block; margin-top: 6px; }
 @media (max-width: 700px) { .row { grid-template-columns: 30px 1fr; } .row > .metric, .row > .spark { grid-column: 2; } .bar nav { order: 3; flex-basis: 100%; } }
 @media (max-width: 520px) { main { padding: 0 16px 48px; } .bar > div { padding: 10px 16px; } }
 @media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
+
+/* the bar every page of the site shares: main site > network > this page, and the links that matter */
+html[lang="fr"] .en { display: none; }
+html:not([lang="fr"]) .fr { display: none; }
+html[data-theme="dark"]  { --accent: #3987e5; --accent-fg: #0b1016; }
+html[data-theme="light"] { --accent: #1f5fb4; --accent-fg: #ffffff; }
+.bar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px); }
+.bar > div { max-width: 1120px; margin: 0 auto; padding: 9px 24px; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.bar .brand { display: flex; align-items: center; gap: 9px; font: 700 15px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: -.01em; text-decoration: none; color: var(--fg); }
+.bar .brand i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: var(--accent); color: var(--accent-fg); font-style: normal; font-size: 13px; }
+.bar .sep { color: var(--muted); font-size: 18px; line-height: 1; opacity: .7; }
+.bar .net, .bar .net:link, .bar .net:visited { padding: 4px 10px; border: 1px solid var(--line2); border-radius: 999px; color: var(--fg); font-weight: 600; font-size: 14px; text-decoration: none; }
+.bar a.net:hover { background: var(--hover); }
+.bar .cur { padding: 4px 10px; border-radius: 999px; background: var(--hover); font-weight: 650; font-size: 14px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: 14px; flex: 1; }
+.bar nav a, .bar nav a:link, .bar nav a:visited { padding: 6px 11px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+.bar nav a:hover, .bar nav a[aria-current] { background: var(--hover); color: var(--fg); }
+.bar .tools { display: flex; align-items: center; margin-left: auto; }
+.bar .langs { display: flex; align-items: center; }
+.bar .langs a, .bar .langs a:link, .bar .langs a:visited { padding: 5px 10px; font: 600 13px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.bar .langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.bar .langs a:last-child { border-radius: 0 6px 6px 0; }
+.bar .langs a:hover { background: var(--hover); }
+.bar .langs a.active, .bar .langs a.active:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+@media (max-width: 700px) { .bar nav { order: 3; flex-basis: 100%; margin-left: 0; } .bar > div { padding: 9px 16px; } }
+.poplist { border-top: 1px solid var(--line); }
+.pop { display: grid; grid-template-columns: minmax(0, 1fr) 140px 150px; gap: 2px 18px; align-items: center; padding: 11px 8px; border-bottom: 1px solid var(--line); border-radius: 8px; }
+.pop:hover { background: var(--hover); }
+.pop .nm { font: 700 15.5px/1.25 var(--mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pop .tp { grid-column: 1; margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.pop .us { grid-column: 2; grid-row: 1 / span 2; font: 600 13px var(--mono); }
+.pop .us i { display: block; height: 6px; margin-top: 5px; border-radius: 99px; background: var(--hover); overflow: hidden; }
+.pop .us i b { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.pop .go { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+@media (max-width: 640px) { .pop { grid-template-columns: 1fr auto; } .pop .us { grid-column: 1; grid-row: 3; } .pop .go { grid-column: 2; grid-row: 1; } }
 </style>
 </head>
 <body>
-
 <div class="bar"><div>
-  <a class="brand" href="/" aria-label="pisg.online"><i aria-hidden="true">&#9638;</i>pisg.online</a>
+  <a class="brand" href="/" title="pisg.online"><i aria-hidden="true">&#9638;</i>pisg.online</a>
   <nav aria-label="Main">
-    <a href="/undernet/" data-fr="Canaux">Channels</a>
-    <a href="/undernet/commands" data-fr="Commandes">Commands</a>
-    <a href="https://github.com/PISG/pisg.online" rel="noopener" target="_blank">GitHub</a>
+    <a href="/undernet/"><span class="en">Undernet</span><span class="fr">Undernet</span></a>
+    <a href="/commands"><span class="en">Commands</span><span class="fr">Commandes</span></a>
+    <a href="https://pisg.github.io" rel="noopener" target="_blank"><span class="en">Docs</span><span class="fr">Documentation</span></a>
+    <a href="https://github.com/PISG" rel="noopener" target="_blank"><span class="en">GitHub</span><span class="fr">GitHub</span></a>
   </nav>
   <div class="tools">
     <div class="langs" id="langs" role="group" aria-label="Language / Langue">
@@ -163,6 +198,8 @@ footer .legal { display: block; margin-top: 6px; }
     </div>
   </div>
 </div></div>
+
+
 
 <main id="top">
 
@@ -220,6 +257,13 @@ footer .legal { display: block; margin-top: 6px; }
   </div>
 </section>
 
+<section id="popular" hidden>
+  <h2 data-fr="Populaires sur Undernet en ce moment">Popular on Undernet right now</h2>
+  <p class="intro" data-fr="Les canaux les plus actifs de tout le réseau, d'après la liste du serveur. Pour les voir tous : la page du réseau.">The busiest channels of the whole network, from the server's own channel list. To see them all: the network page.</p>
+  <div class="poplist" id="poplist"></div>
+  <p class="more"><a class="btn" href="/undernet/#popular" data-fr="Tout le réseau →">The whole network →</a></p>
+</section>
+
 <section id="how">
   <h2 data-fr="Comment ça marche">How it works</h2>
   <p class="intro" data-fr="Construit sur <a href='https://github.com/PISG/pisg'>pisg</a>, le générateur de statistiques IRC en Perl. Le robot <b>pisg</b> est sur Undernet.">Built on <a href="https://github.com/PISG/pisg">pisg</a>, the Perl IRC Statistics Generator. The bot <b>pisg</b> lives on Undernet.</p>
@@ -239,14 +283,14 @@ footer .legal { display: block; margin-top: 6px; }
   <h2 data-fr="Les commandes essentielles">The essential commands</h2>
   <p class="intro" data-fr="Tout se fait avec le robot <b>pisg</b>, dans IRC. Pour les profils, vous devez être connecté à X (mode <code>+x</code>).">Everything is done with the bot <b>pisg</b>, in IRC. For profiles, you must be logged in to X (usermode <code>+x</code>).</p>
   <div class="qc">
-    <a href="/undernet/commands#channel"><code>/msg pisg !request #channel</code><p data-fr="Demander des statistiques pour un canal.">Ask for statistics for a channel.</p></a>
-    <a href="/undernet/commands#profile"><code>/msg pisg pisginfo &lt;nick&gt; male|female &lt;avatar-url&gt;</code><p data-fr="Créer votre profil : sexe et avatar (https, .png .jpg .gif .webp).">Create your profile: sex and avatar (https, .png .jpg .gif .webp).</p></a>
-    <a href="/undernet/commands#profile"><code>/msg pisg pisgbio &lt;text&gt;</code><p data-fr="Une courte bio (160 caractères) affichée sur votre page.">A short bio (160 characters) shown on your page.</p></a>
-    <a href="/undernet/commands#profile"><code>/msg pisg pisgname &lt;nick&gt;</code><p data-fr="Choisir le pseudo que les statistiques affichent pour vous.">Choose the nick the statistics show for you.</p></a>
-    <a href="/undernet/commands#profile"><code>/msg pisg pisgmerge &lt;nick&gt;</code><p data-fr="Regrouper vos pseudos en une seule personne.">Merge your nicks into one person.</p></a>
-    <a href="/undernet/commands#channel"><code>!stats</code><p data-fr="Dans un canal : l'adresse de ses statistiques.">In a channel: the address of its statistics.</p></a>
+    <a href="/commands#channel"><code>/msg pisg !request #channel</code><p data-fr="Demander des statistiques pour un canal.">Ask for statistics for a channel.</p></a>
+    <a href="/commands#profile"><code>/msg pisg pisginfo &lt;nick&gt; male|female &lt;avatar-url&gt;</code><p data-fr="Créer votre profil : sexe et avatar (https, .png .jpg .gif .webp).">Create your profile: sex and avatar (https, .png .jpg .gif .webp).</p></a>
+    <a href="/commands#profile"><code>/msg pisg pisgbio &lt;text&gt;</code><p data-fr="Une courte bio (160 caractères) affichée sur votre page.">A short bio (160 characters) shown on your page.</p></a>
+    <a href="/commands#profile"><code>/msg pisg pisgname &lt;nick&gt;</code><p data-fr="Choisir le pseudo que les statistiques affichent pour vous.">Choose the nick the statistics show for you.</p></a>
+    <a href="/commands#profile"><code>/msg pisg pisgmerge &lt;nick&gt;</code><p data-fr="Regrouper vos pseudos en une seule personne.">Merge your nicks into one person.</p></a>
+    <a href="/commands#channel"><code>!stats</code><p data-fr="Dans un canal : l'adresse de ses statistiques.">In a channel: the address of its statistics.</p></a>
   </div>
-  <p class="more"><a class="btn primary" href="/undernet/commands" data-fr="Toutes les commandes →">All commands →</a></p>
+  <p class="more"><a class="btn primary" href="/commands" data-fr="Toutes les commandes →">All commands →</a></p>
 </section>
 
 <section id="pisg">
@@ -275,11 +319,11 @@ footer .legal { display: block; margin-top: 6px; }
 
 <footer>
   <span data-fr="Statistiques produites par <a href='https://github.com/PISG/pisg'>pisg</a>. Hébergé pour la communauté Undernet.">Statistics generated by <a href="https://github.com/PISG/pisg">pisg</a>. Hosted for the Undernet community.</span>
-  <span class="legal"><a href="/undernet/privacy" data-fr="Confidentialité">Privacy</a> &middot; <a href="/undernet/terms" data-fr="Conditions d'utilisation">Terms of use</a> &middot; <a href="/undernet/cookies" data-fr="Témoins et stockage local">Cookies and local storage</a> &middot; <a href="https://github.com/PISG/pisg.online" rel="noopener" target="_blank">GitHub</a></span>
+  <span class="legal"><a href="/privacy" data-fr="Confidentialité">Privacy</a> &middot; <a href="/terms" data-fr="Conditions d'utilisation">Terms of use</a> &middot; <a href="/cookies" data-fr="Témoins et stockage local">Cookies and local storage</a> &middot; <a href="https://github.com/PISG/pisg.online" rel="noopener" target="_blank">GitHub</a></span>
 </footer>
 </main>
 
-<script>window.PISG_KIT = { root: "/undernet/" };</script>
+<script>window.PISG_KIT = { root: "/" };</script>
 <script src="/undernet/kit/sitekit.js" defer></script>
 <script>
 (function () {
@@ -302,14 +346,14 @@ footer .legal { display: block; margin-top: 6px; }
           failed: "Couldn't load the channel list. ", browse: "Browse all channels", copy: "Copy", copied: "Copied", select: "Select and copy",
           spark: "Lines per day, recent weeks", pisgStats: "{n} lines from {m} nicks so far.", ph: "Search channels…", loading: "Loading channels…",
           busiestHour: "Busiest hour: {h} ({p} of all lines)", busiestDay: "Busiest day of the week: {d}", peakDay: "Peak: {n} lines on {d}", avg: "{n} lines a day on average",
-          chan1: "{n} channel", chans: "{n} channels", perHour: "{n} lines", live: "Live statistics, refreshed every 3 hours", liveAt: "Live statistics, updated {w}" },
+          chan1: "{n} channel", popPeople: "{n} people", popStats: "Stats →", popAsk: "Request stats", popCopied: "Command copied", chans: "{n} channels", perHour: "{n} lines", live: "Live statistics, refreshed every 3 hours", liveAt: "Live statistics, updated {w}" },
     fr: { justNow: "à l'instant", minAgo: "il y a {n} min", hAgo: "il y a {n} h", dAgo: "il y a {n} jours", nicks: "{n} pseudos", days: "{n} jours",
           updated: "mis à jour {w}", lines: "{n} lignes", top: "Top {n} canaux", total: "{n} canaux au total", results: "Résultats de la recherche",
           match1: "{n} résultat", matchN: "{n} résultats", none: "Aucun canal ne correspond. Vous voulez qu'on l'ajoute ? ", noneYet: "Aucun canal pour l'instant. ",
           failed: "Impossible de charger la liste des canaux. ", browse: "Voir tous les canaux", copy: "Copier", copied: "Copié", select: "Sélectionnez et copiez",
           spark: "Lignes par jour, dernières semaines", pisgStats: "{n} lignes de {m} pseudos jusqu'ici.", ph: "Chercher un canal…", loading: "Chargement des canaux…",
           busiestHour: "Heure de pointe : {h} ({p} de toutes les lignes)", busiestDay: "Jour le plus actif de la semaine : {d}", peakDay: "Pic : {n} lignes le {d}", avg: "{n} lignes par jour en moyenne",
-          chan1: "{n} canal", chans: "{n} canaux", perHour: "{n} lignes", live: "Statistiques en direct, mises à jour toutes les 3 heures", liveAt: "Statistiques en direct, mises à jour {w}" }
+          chan1: "{n} canal", popPeople: "{n} personnes", popStats: "Stats →", popAsk: "Demander les stats", popCopied: "Commande copiée", chans: "{n} canaux", perHour: "{n} lignes", live: "Statistiques en direct, mises à jour toutes les 3 heures", liveAt: "Statistiques en direct, mises à jour {w}" }
   };
   function t(k, v) {
     var s = S[LANG][k]; if (s === undefined) s = S.en[k];
@@ -487,6 +531,32 @@ footer .legal { display: block; margin-top: 6px; }
     totals(); render();
   }
 
+  /* ---- popular channels of the whole network ---- */
+  var NET = null;
+  function drawPopular() {
+    var box = $("popular");
+    if (!NET || !NET.channels || !NET.channels.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var have = {}; chans.forEach(function (c) { have[norm(c.name)] = c; });
+    var rows = NET.channels.slice(0, 6), max = Math.max(1, NET.channels[0].u), list = $("poplist"); list.textContent = "";
+    rows.forEach(function (c) {
+      var r = el("div", "pop"), us = el("div", "us", t("popPeople", { n: fmt(c.u) })), bar = el("i"), f = el("b");
+      f.style.width = Math.max(3, Math.round(100 * c.u / max)) + "%"; bar.appendChild(f); us.appendChild(bar);
+      r.appendChild(el("div", "nm", c.n)); r.appendChild(el("p", "tp", c.t || "")); r.appendChild(us);
+      var go = el("div", "go"), mine = have[norm(c.n)];
+      if (mine) { var a = el("a", "btn primary", t("popStats")); a.href = BASE + pretty(mine.file); go.appendChild(a); }
+      else {
+        var b = el("button", "", t("popAsk")); b.type = "button"; b.title = "/msg pisg !request " + c.n;
+        b.addEventListener("click", function () {
+          function done() { b.textContent = t("popCopied"); setTimeout(function () { b.textContent = t("popAsk"); }, 1600); }
+          try { navigator.clipboard.writeText("/msg pisg !request " + c.n).then(done, done); } catch (e) { done(); }
+        });
+        go.appendChild(b);
+      }
+      r.appendChild(go); list.appendChild(r);
+    });
+  }
+
   /* ---- applying the language to the page ---- */
   var marked = Array.prototype.slice.call(document.querySelectorAll("[data-fr]"));
   marked.forEach(function (n) { n.setAttribute("data-en", n.innerHTML); });
@@ -502,7 +572,7 @@ footer .legal { display: block; margin-top: 6px; }
     $("copy").textContent = t("copy");
     $("browse").innerHTML = t("browse") + " &rarr;";
     document.title = LANG === "fr" ? "pisg.online - statistiques gratuites pour canaux IRC" : "pisg.online - free IRC channel stats";
-    updateCmd(); totals(); render(); drawOverview();
+    updateCmd(); totals(); render(); drawOverview(); drawPopular();
     if (save) { try { localStorage.setItem("pisg-lang", LANG); } catch (e) {} }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) {
@@ -515,6 +585,7 @@ footer .legal { display: block; margin-top: 6px; }
   function get(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   get(BASE + "overview.json").then(function (o) { OV = o; totals(); drawOverview(); }).catch(function () {});
   get(BASE + "channels.json").then(load).catch(function () { failed = true; render(); });
+  get(BASE + "network.json").then(function (d) { NET = d; drawPopular(); }).catch(function () {});
   window.addEventListener("load", function () { drawOverview(); });                 // the kit (badges) is loaded by then
 })();
 </script>

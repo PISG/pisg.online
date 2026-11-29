@@ -29,6 +29,18 @@
     RewriteCond %{HTTP_HOST} ^www\. [NC]
     RewriteRule ^ https://stats.example.org%{REQUEST_URI} [R=301,L,NE]
 
+    # The site's own pages live at the root: /privacy /terms /cookies /commands (old addresses under /pisg redirect)
+    RewriteCond %{THE_REQUEST} "^[A-Z]+ /(privacy|terms|cookies|commands).html[ ?]"
+    RewriteRule ^/(privacy|terms|cookies|commands).html$ /$1 [R=301,L]
+    RewriteCond /var/www/html/$1.html -f
+    RewriteRule ^/(privacy|terms|cookies|commands)$ /$1.html [PT,L]
+    RewriteRule ^/pisg/(privacy|terms|cookies|commands)(.html)?/?$ /$1 [R=301,L]
+
+    # A channel page asked for with capitals goes to the lowercase page
+    RewriteCond $1 [A-Z]
+    RewriteCond /home/USER/pisg/output/${lc:$1}.html -f
+    RewriteRule ^/pisg/([A-Za-z0-9~_-]+)$ /pisg/${lc:$1} [R=301,L]
+
     # Personal pages: /pisg/u/Nick -> output/u/nick.html (file names are lowercase)
     RewriteCond /home/USER/pisg/output/u/${lc:$1}.html -f
     RewriteRule ^/pisg/u/([A-Za-z0-9~_-]+)$ /pisg/u/${lc:$1}.html [PT,L]

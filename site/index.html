@@ -30,7 +30,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--fg);
+  margin: 0; padding: 0 24px 64px; background: var(--bg); color: var(--fg);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 main { max-width: 1240px; margin: 0 auto; }
@@ -122,13 +122,67 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
 .qc code { display: inline-block; max-width: 100%; margin-bottom: 6px; font-weight: 600; overflow-wrap: anywhere; }
 .qc span { display: block; color: var(--muted); font-size: 13.5px; }
 .notice { margin: 8px 0 0; }
+
+/* the bar every page of the site shares: main site > network > this page, and the links that matter */
+html[lang="fr"] .en { display: none; }
+html:not([lang="fr"]) .fr { display: none; }
+html[data-theme="dark"]  { --accent: #3987e5; --accent-fg: #0b1016; }
+html[data-theme="light"] { --accent: #1f5fb4; --accent-fg: #ffffff; }
+.bar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px); }
+.bar > div { max-width: 1120px; margin: 0 auto; padding: 9px 24px; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.bar .brand { display: flex; align-items: center; gap: 9px; font: 700 15px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: -.01em; text-decoration: none; color: var(--fg); }
+.bar .brand i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: var(--accent); color: var(--accent-fg); font-style: normal; font-size: 13px; }
+.bar .sep { color: var(--muted); font-size: 18px; line-height: 1; opacity: .7; }
+.bar .net, .bar .net:link, .bar .net:visited { padding: 4px 10px; border: 1px solid var(--line2); border-radius: 999px; color: var(--fg); font-weight: 600; font-size: 14px; text-decoration: none; }
+.bar a.net:hover { background: var(--hover); }
+.bar .cur { padding: 4px 10px; border-radius: 999px; background: var(--hover); font-weight: 650; font-size: 14px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: 14px; flex: 1; }
+.bar nav a, .bar nav a:link, .bar nav a:visited { padding: 6px 11px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+.bar nav a:hover, .bar nav a[aria-current] { background: var(--hover); color: var(--fg); }
+.bar .tools { display: flex; align-items: center; margin-left: auto; }
+.bar .langs { display: flex; align-items: center; }
+.bar .langs a, .bar .langs a:link, .bar .langs a:visited { padding: 5px 10px; font: 600 13px/1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.bar .langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.bar .langs a:last-child { border-radius: 0 6px 6px 0; }
+.bar .langs a:hover { background: var(--hover); }
+.bar .langs a.active, .bar .langs a.active:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+@media (max-width: 700px) { .bar nav { order: 3; flex-basis: 100%; margin-left: 0; } .bar > div { padding: 9px 16px; } }
+.poplist { border-top: 1px solid var(--line); }
+.pop { display: grid; grid-template-columns: minmax(0, 1fr) 150px 150px; gap: 4px 20px; align-items: center; padding: 12px 8px; border-bottom: 1px solid var(--line); border-radius: 8px; }
+.pop:hover { background: var(--hover); }
+.pop .n { font: 700 16px/1.25 var(--mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pop .t { grid-column: 1; margin: 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.pop .u { grid-column: 2; grid-row: 1 / span 2; font: 600 13px var(--mono); }
+.pop .u i { display: block; height: 6px; margin-top: 5px; border-radius: 99px; background: var(--hover); overflow: hidden; }
+.pop .u i b { display: block; height: 100%; background: var(--mark); border-radius: 99px; }
+.pop .go { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+.pop a.btn.has, .pop a.btn.has:link, .pop a.btn.has:visited { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.pop .btn, .pop button { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--surface); color: var(--fg); font: 600 13px/1.3 system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.pop .btn:hover, .pop button:hover { border-color: var(--fg); }
+.pop .btn.has { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+@media (max-width: 640px) { .pop { grid-template-columns: 1fr auto; } .pop .u { grid-column: 1; grid-row: 3; } .pop .go { grid-column: 2; grid-row: 1; } }
+body > .bar { margin: 0 -24px 24px; }
+.bar > div { max-width: 1240px; }
+@media (max-width: 520px) { body > .bar { margin: 0 -16px 20px; } }
 </style>
 </head>
 <body>
-<main>
-  <div class="langs" id="langs" role="group" aria-label="Language / Langue">
-    <a href="#" data-lang="en" lang="en" title="English">EN</a><a href="#" data-lang="fr" lang="fr" title="Français">FR</a>
+<div class="bar"><div>
+  <a class="brand" href="/" title="pisg.online"><i aria-hidden="true">&#9638;</i>pisg.online</a><span class="sep" aria-hidden="true">&rsaquo;</span><span class="cur" aria-current="page">Undernet</span>
+  <nav aria-label="Main">
+    <a href="/undernet/"><span class="en">Undernet</span><span class="fr">Undernet</span></a>
+    <a href="/commands"><span class="en">Commands</span><span class="fr">Commandes</span></a>
+    <a href="https://pisg.github.io" rel="noopener" target="_blank"><span class="en">Docs</span><span class="fr">Documentation</span></a>
+    <a href="https://github.com/PISG" rel="noopener" target="_blank"><span class="en">GitHub</span><span class="fr">GitHub</span></a>
+  </nav>
+  <div class="tools">
+    <div class="langs" id="langs" role="group" aria-label="Language / Langue">
+      <a href="#" data-lang="en" lang="en" title="English">EN</a><a href="#" data-lang="fr" lang="fr" title="Français">FR</a>
+    </div>
   </div>
+</div></div>
+
+<main>
   <h1 id="site-title">IRC channel stats</h1>
   <p class="lead" id="site-lead">What the channels add up to, and where to read more about each one.</p>
 
@@ -136,6 +190,13 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
     <p class="hero" id="hero"></p>
     <dl class="facts" id="facts"></dl>
   </div>
+
+  <section id="popular" hidden>
+    <h2 data-t="popTitle">Popular on Undernet right now</h2>
+    <p class="intro" id="popIntro"></p>
+    <div class="poplist" id="poplist"></div>
+    <p style="margin-top:14px"><button type="button" class="btn" id="popmore" hidden></button></p>
+  </section>
 
   <section id="channels" hidden>
     <h2 data-t="channels">Channels</h2>
@@ -163,15 +224,15 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
     <h2 data-t="cmdTitle">Commands</h2>
     <p class="intro" data-t="cmdIntro">Everything is done in IRC, on Undernet, with the bot pisg.</p>
     <div class="qcs">
-      <a class="qc" href="commands#channel"><code>/msg pisg !request #channel</code><span data-t="cmdReq">Ask for statistics for your channel.</span></a>
-      <a class="qc" href="commands#profile"><code>/msg pisg pisginfo &lt;nick&gt; male|female &lt;avatar-url&gt;</code><span data-t="cmdInfo">Set your sex and your avatar.</span></a>
-      <a class="qc" href="commands#profile"><code>/msg pisg pisgbio &lt;text&gt;</code><span data-t="cmdBio">A short bio on your page.</span></a>
-      <a class="qc" href="commands#profile"><code>/msg pisg pisgname &lt;nick&gt;</code><span data-t="cmdName">Pick the nick the stats show for you.</span></a>
+      <a class="qc" href="/commands#channel"><code>/msg pisg !request #channel</code><span data-t="cmdReq">Ask for statistics for your channel.</span></a>
+      <a class="qc" href="/commands#profile"><code>/msg pisg pisginfo &lt;nick&gt; male|female &lt;avatar-url&gt;</code><span data-t="cmdInfo">Set your sex and your avatar.</span></a>
+      <a class="qc" href="/commands#profile"><code>/msg pisg pisgbio &lt;text&gt;</code><span data-t="cmdBio">A short bio on your page.</span></a>
+      <a class="qc" href="/commands#profile"><code>/msg pisg pisgname &lt;nick&gt;</code><span data-t="cmdName">Pick the nick the stats show for you.</span></a>
     </div>
-    <p style="margin-top:14px"><a class="btn" href="commands" data-t="cmdAll">All commands &rarr;</a></p>
+    <p style="margin-top:14px"><a class="btn" href="/commands" data-t="cmdAll">All commands &rarr;</a></p>
   </section>
 
-  <footer><span data-t="footer">Statistics generated by</span> <a href="https://github.com/PISG/pisg">pisg</a> &middot; <a href="privacy" data-t="privacy">Privacy and personal data</a> &middot; <a href="terms" data-t="terms">Terms of use</a> &middot; <a href="cookies" data-t="cookies">Cookies and local storage</a>
+  <footer><span data-t="footer">Statistics generated by</span> <a href="https://github.com/PISG/pisg">pisg</a> &middot; <a href="/privacy" data-t="privacy">Privacy and personal data</a> &middot; <a href="/terms" data-t="terms">Terms of use</a> &middot; <a href="/cookies" data-t="cookies">Cookies and local storage</a>
     <p class="notice" data-t="notice">The channels listed here are logged, and these statistics are public.</p></footer>
 </main>
 
@@ -182,6 +243,8 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
 // browser's; the channel pages are in the same language (French ones live in fr/).
 var TEXT = {
   en: {
+    popTitle: "Popular on Undernet right now", popIntro: "The busiest channels of the whole network, from the server's own channel list, {when}. The topics are written by the channels, not by us.",
+    popPeople: "{n} people", popStats: "Stats →", popAsk: "Request stats", popCopied: "Command copied", popMore: "Show more", popLess: "Show fewer", popAgo: "updated {w}",
     title: "IRC channel stats", lead: "What the channels add up to, and where to read more about each one.",
     channels: "Channels", channelsIntro: "Every channel that has a statistics page, busiest first. Open one for the full page.",
     colChannel: "Channel", colLines: "Lines", colBusiest: "Busiest hour", colDay: "Through the day", col30: "Last 30 days",
@@ -207,6 +270,8 @@ var TEXT = {
     loadFail: "<strong>Could not load the channel list.</strong> Run <code>pisg</code> so it creates <code>channels.json</code>, and keep this page in the same folder as your channel pages."
   },
   fr: {
+    popTitle: "Populaires sur Undernet en ce moment", popIntro: "Les canaux les plus actifs de tout le réseau, d'après la liste des canaux du serveur, {when}. Les sujets sont écrits par les canaux, pas par nous.",
+    popPeople: "{n} personnes", popStats: "Stats →", popAsk: "Demander les stats", popCopied: "Commande copiée", popMore: "Voir plus", popLess: "Voir moins", popAgo: "mis à jour {w}",
     title: "Statistiques des canaux IRC", lead: "Ce que les canaux donnent au total, et où en lire plus sur chacun.",
     channels: "Canaux", channelsIntro: "Chaque canal qui a une page de statistiques, du plus actif au moins actif. Ouvrez-en un pour voir la page complète.",
     colChannel: "Canal", colLines: "Lignes", colBusiest: "Heure de pointe", colDay: "Au fil de la journée", col30: "30 derniers jours",
@@ -478,9 +543,43 @@ function applyStatic() {
   });
 }
 
+// ---- popular channels of the whole network (written by the bot from the server's LIST, copied next to this page) ----
+var NET = null, POP_ALL = false;
+function renderPopular() {
+  var box = $("popular");
+  if (!NET || !NET.channels || !NET.channels.length) { box.hidden = true; return; }
+  box.hidden = false;
+  $("popIntro").textContent = t("popIntro", { when: t("popAgo", { w: ago(new Date(NET.updated * 1000).toISOString()) }) });
+  var have = {};
+  (ROWS || []).forEach(function (r) { have[norm(r.name)] = r; });
+  var rows = NET.channels, max = Math.max(1, rows[0].u), shown = POP_ALL ? rows : rows.slice(0, 12);
+  var list = $("poplist"); list.textContent = "";
+  shown.forEach(function (c) {
+    var r = el("div", "pop"), n = el("div", "n", c.n), tp = el("p", "t", c.t || "");
+    var u = el("div", "u", t("popPeople", { n: fmt(c.u) })), bar = el("i"), fill = el("b");
+    fill.style.width = Math.max(3, Math.round(100 * c.u / max)) + "%"; bar.appendChild(fill); u.appendChild(bar);
+    var go = el("div", "go"), mine = have[norm(c.n)];
+    if (mine) { var a = el("a", "btn has", t("popStats")); a.href = pretty(mine.file); go.appendChild(a); }
+    else {
+      var b = el("button", "", t("popAsk")); b.type = "button";
+      b.addEventListener("click", function () {
+        var cmd = "/msg pisg !request " + c.n, done = function () { b.textContent = t("popCopied"); setTimeout(function () { b.textContent = t("popAsk"); }, 1600); };
+        try { navigator.clipboard.writeText(cmd).then(done, done); } catch (e) { done(); }
+      });
+      b.title = "/msg pisg !request " + c.n; go.appendChild(b);
+    }
+    r.appendChild(n); r.appendChild(tp); r.appendChild(u); r.appendChild(go); list.appendChild(r);
+  });
+  var more = $("popmore");
+  more.hidden = rows.length <= 12;
+  more.textContent = POP_ALL ? t("popLess") : t("popMore");
+  more.onclick = function () { POP_ALL = !POP_ALL; renderPopular(); };
+}
+
 var ROWS = null, NEWEST = null;
 function render() {
   applyStatic();
+  renderPopular();
   if (!ROWS) return;
   renderOverview(ROWS, NEWEST);
   renderRows(ROWS);
@@ -512,6 +611,10 @@ function start(chans) {
 
 applyStatic();
 say(t("loading"));
+fetch("network.json", { cache: "no-store" })
+  .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function (d) { if (d && Array.isArray(d.channels)) { NET = d; render(); } })
+  .catch(function () {});
 fetch(INDEX_URL, { cache: "no-store" })
   .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function (d) {
