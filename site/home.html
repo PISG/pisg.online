@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pisg.online - free IRC channel stats</title>
+<meta name="description" content="Free IRC channel statistics for Undernet. Type one command in IRC and a bot starts logging your channel and publishing stats. No setup.">
+<link rel="canonical" href="https://pisg.online/">
+<script>(function(){var t=null;try{t=localStorage.getItem('pisg-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+<link rel="stylesheet" href="/undernet/kit/sitekit.css">
+<!--
+  pisg.online landing page: one static file, no libraries. It reads /undernet/channels.json
+  (written by pisg after every run) for the channel list, totals and the top channels.
+-->
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #171b21; --muted: #59626d; --line: #e0e3e8; --line2: #c6ccd4; --hover: #eceff3;
+  --mark: #2a78d6; --accent: #1f5fb4; --accent-fg: #ffffff;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1318; --surface: #171c23; --fg: #e8ebef; --muted: #98a2ae; --line: #252c35; --line2: #38414c; --hover: #1b2129;
+          --mark: #3987e5; --accent: #3987e5; --accent-fg: #0b1016; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+[hidden] { display: none !important; }
+code { padding: .1em .35em; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); font: .9em var(--mono); }
+
+.brand { font: 700 14px/1 var(--mono); color: var(--muted); letter-spacing: -0.01em; }
+h1 { margin: 14px 0 10px; font: 700 clamp(28px, 5.4vw, 48px)/1.1 var(--mono); letter-spacing: -0.04em; text-wrap: balance; }
+.lead { margin: 0; max-width: 60ch; color: var(--muted); font-size: 17px; }
+.totals { margin: 18px 0 0; color: var(--muted); font-size: 14px; min-height: 1.5em; }
+.totals b { color: var(--fg); font-family: var(--mono); }
+
+section { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line2); }
+h2 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
+.intro { margin: 0 0 18px; max-width: 66ch; color: var(--muted); }
+
+/* how it works */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-bottom: 8px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-fg); font: 700 13px/1 var(--mono); }
+.steps h3 { margin: 0 0 4px; font-size: 16px; }
+.steps p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.cmd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 6px; }
+.cmd label { flex: 1 1 100%; color: var(--muted); font-size: 13px; }
+.cmd input { flex: 0 1 220px; min-width: 0; padding: 9px 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--surface); color: var(--fg); font: 15px var(--mono); }
+.cmdline { flex: 1 1 320px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line2); border-radius: 8px; background: var(--surface); font: 600 15px var(--mono); overflow-wrap: anywhere; }
+button, .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line2); border-radius: 7px; background: var(--bg);
+  color: var(--fg); font: 600 13px/1.3 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+button:hover, .btn:hover { border-color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.notes { margin: 18px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; max-width: 74ch; }
+.notes li { margin: 4px 0; }
+
+/* #pisg feature */
+.feature { display: grid; grid-template-columns: 1fr auto; gap: 16px 28px; align-items: center; padding: 22px; border: 1px solid var(--line2); border-radius: 12px; background: var(--surface); }
+.feature h2 { font: 700 26px/1.2 var(--mono); letter-spacing: -0.03em; }
+.feature p { margin: 6px 0 0; color: var(--muted); max-width: 58ch; }
+.feature .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) { .feature { grid-template-columns: 1fr; } }
+
+/* search + channel rows */
+.search { width: 100%; max-width: 480px; padding: 11px 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--surface); color: var(--fg); font: 16px system-ui, sans-serif; }
+.listhead { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0 4px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.row { display: grid; grid-template-columns: 34px minmax(140px, 1.2fr) minmax(160px, 2fr) 120px; gap: 6px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.row:hover { background: var(--hover); }
+.rank { color: var(--muted); font: 600 14px var(--mono); }
+.name a { font: 700 17px/1.2 var(--mono); letter-spacing: -0.02em; text-decoration-color: var(--line2); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.name a:hover { text-decoration-color: currentColor; }
+.name small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.big { font: 600 15px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.track { height: 8px; margin: 6px 0 0; border-radius: 4px; background: var(--line); overflow: hidden; }
+.fill { height: 100%; border-radius: 4px; background: var(--mark); }
+.spark { display: flex; align-items: flex-end; gap: 1px; height: 30px; }
+.spark i { flex: 1 1 0; min-width: 0; border-radius: 1px 1px 0 0; background: var(--mark); opacity: .85; }
+.empty { padding: 18px 0; color: var(--muted); }
+@media (max-width: 700px) {
+  .row { grid-template-columns: 30px 1fr; }
+  .row > .metric, .row > .spark { grid-column: 2; }
+}
+
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+@media (max-width: 520px) { body { padding: 24px 16px 48px; } }
+
+/* language switch, commands, light/dark accent (the kit sets the other colours) */
+html[data-theme="dark"]  { --accent: #3987e5; --accent-fg: #0b1016; }
+html[data-theme="light"] { --accent: #1f5fb4; --accent-fg: #ffffff; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tools { display: flex; align-items: center; }
+.langs { display: flex; align-items: center; }
+.langs a, .langs a:link, .langs a:visited { padding: 5px 10px; font: 600 13px/1 var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.langs a:last-child { border-radius: 0 6px 6px 0; }
+.langs a:hover { background: var(--hover); }
+.langs a.active, .langs a.active:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+#commands h3 { margin: 28px 0 4px; font-size: 16px; }
+dl.cmds { display: grid; grid-template-columns: minmax(0, 28rem) 1fr; gap: 6px 28px; margin: 8px 0 20px; }
+dl.cmds dt { margin: 0; padding-top: 7px; border-top: 1px solid var(--line); }
+dl.cmds dd { margin: 0; padding-top: 7px; border-top: 1px solid var(--line); color: var(--muted); }
+dl.cmds code { overflow-wrap: anywhere; background: none; border: 0; padding: 0; font-weight: 600; color: var(--fg); }
+@media (max-width: 760px) { dl.cmds { grid-template-columns: 1fr; gap: 0; } dl.cmds dd { border-top: 0; padding: 2px 0 10px; } }
+.notes2 { max-width: 74ch; color: var(--muted); font-size: 14px; }
+footer .legal { display: block; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="top">
+    <div class="brand">pisg.online</div>
+    <div class="tools">
+      <div class="langs" id="langs" role="group" aria-label="Language / Langue">
+      <a href="#" data-lang="en" lang="en" title="English">EN</a><a href="#" data-lang="fr" lang="fr" title="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <h1 data-fr="Des statistiques gratuites pour votre canal IRC.">Free stats for your IRC channel.</h1>
+  <p class="lead" data-fr="Invitez un robot avec une seule commande. Il enregistre votre canal et publie une page de statistiques complète, mise à jour toutes les 3 heures. Rien à installer, à téléverser ni à configurer.">Invite one bot with one command. It logs your channel and publishes a full statistics page for it, refreshed every 3 hours. Nothing to install, upload or configure.</p>
+  <p class="totals" id="totals"></p>
+</header>
+
+<section id="how">
+  <h2 data-fr="Obtenir des statistiques pour votre canal">Get stats for your channel</h2>
+  <p class="intro" data-fr="Construit sur <a href='https://github.com/PISG/pisg'>pisg</a>, le générateur de statistiques IRC en Perl. Le robot <b>pisg</b> est sur Undernet.">Built on <a href="https://github.com/PISG/pisg">pisg</a>, the Perl IRC Statistics Generator. The bot <b>pisg</b> lives on Undernet.</p>
+  <ol class="steps">
+    <li><h3 data-fr="Demandez au robot">Ask the bot</h3><p data-fr="Dans n'importe quel client IRC sur Undernet, envoyez la commande ci-dessous. Une personne approuve la demande à la main, puis le robot rejoint votre canal et commence à l'enregistrer.">In any IRC client on Undernet, send the command below. A person approves the request by hand, then the bot joins your channel and starts logging.</p></li>
+    <li><h3 data-fr="Attendez la prochaine mise à jour">Wait for the next run</h3><p data-fr="Les statistiques sont produites toutes les 3 heures. Le robot salue dans votre canal avec le lien, et <code>!stats</code> le redonne en tout temps.">Stats are generated every 3 hours. The bot says hello in your channel with the link, and <code>!stats</code> shows it again any time.</p></li>
+    <li><h3 data-fr="Partagez le lien">Share the link</h3><p data-fr="Votre page vit à <code>pisg.online/undernet/votrecanal</code>. Elle se remplit au fil des conversations.">Your page lives at <code>pisg.online/undernet/yourchannel</code>. It fills up as your channel talks.</p></li>
+  </ol>
+
+  <div class="cmd">
+    <label for="chan" data-fr="Votre canal">Your channel</label>
+    <input id="chan" type="text" value="#yourchannel" maxlength="50" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <div class="cmdline"><span id="cmdtext">/msg pisg !request #yourchannel</span><button id="copy" type="button">Copy</button></div>
+  </div>
+
+  <ul class="notes">
+    <li data-fr="Chaque demande est approuvée à la main. Le canal doit être enregistré auprès du service X (mode <code>+R</code>).">Every request is approved by hand. The channel must be registered with the X service (mode <code>+R</code>).</li>
+    <li data-fr="Les statistiques commencent au moment où le robot entre. Il ne peut pas lire le passé de votre canal.">Stats start from the moment the bot joins. It can't read your channel's past.</li>
+    <li data-fr="Les ops du canal peuvent tout arrêter quand ils veulent : tapez <code>!remove</code> dans le canal. Les anciens journaux restent sur le serveur.">Channel ops can end it any time: type <code>!remove</code> in the channel. Old logs stay on the server.</li>
+    <li data-fr="Le robot doit pouvoir entrer (pas de bannissement, pas de mode invitation seulement ni de clé).">The bot needs to be able to get in (no ban, not invite-only or keyed).</li>
+    <li data-fr="Comme tout robot de statistiques, il enregistre le texte public du canal (entrées, sorties, messages, sujets, expulsions). Les messages privés ne sont jamais enregistrés.">Like any stats bot it logs public channel text (joins, parts, messages, topics, kicks). Private messages are never logged.</li>
+  </ul>
+</section>
+
+<section id="commands">
+  <h2 data-fr="Les commandes du robot">The bot's commands</h2>
+  <p class="intro" data-fr="Tout se fait dans IRC, sur Undernet. Le profil est pris en compte à la prochaine mise à jour des statistiques (toutes les 3 heures).">Everything is done in IRC, on Undernet. A profile is picked up by the next statistics run (every 3 hours).</p>
+
+  <h3 data-fr="Votre canal">Your channel</h3>
+  <dl class="cmds">
+    <dt><code>/msg pisg !request #channel</code></dt>
+    <dd data-fr="Demander des statistiques pour votre canal. Une personne approuve chaque demande à la main.">Ask for statistics for your channel. A person approves each request by hand.</dd>
+    <dt><code>!stats</code></dt>
+    <dd data-fr="Dans un canal où est le robot : l'adresse des statistiques de ce canal.">In a channel the bot is in: the address of that channel's statistics.</dd>
+    <dt><code>!remove</code></dt>
+    <dd data-fr="Pour les ops du canal : le robot part et les statistiques s'arrêtent. Les journaux déjà enregistrés sont gardés.">For channel ops: the bot leaves and the statistics stop. Logs already recorded are kept.</dd>
+  </dl>
+
+  <h3 data-fr="Votre profil et votre avatar">Your profile and avatar</h3>
+  <p class="intro" data-fr="À envoyer à <b>OhCanada</b> en message privé. Vous devez être connecté à X (ou avoir le mode +x) pour que le robot sache que le profil est le vôtre. Il appartient à votre compte : changer de pseudo n'est pas un problème.">Send these to <b>OhCanada</b> in a private message. You must be logged in to X (or have usermode +x), so the bot knows the profile is yours. It belongs to your account, so changing nick is fine.</p>
+  <dl class="cmds">
+    <dt><code>/msg OhCanada pisginfo &lt;nick&gt; [male|female] [picture-url] [link]</code></dt>
+    <dd data-fr="Régler votre profil : votre sexe, votre avatar et un lien. L'image doit être une adresse https qui finit par .png, .jpg, .gif ou .webp.">Set your profile: your sex, your avatar and a link. The picture must be an https address ending in .png, .jpg, .gif or .webp.</dd>
+    <dt><code>/msg OhCanada pisgmerge &lt;name&gt;</code></dt>
+    <dd data-fr="Compter le pseudo que vous utilisez en ce moment comme le vôtre, sous &amp;lt;nom&amp;gt;. À faire avec chacun de vos pseudos.">Count the nick you are using now as yours, under &lt;name&gt;. Do it with each of your nicks.</dd>
+    <dt><code>/msg OhCanada pisgunmerge &lt;nick&gt;</code></dt>
+    <dd data-fr="Ne plus compter &amp;lt;pseudo&amp;gt; comme le vôtre.">Stop counting &lt;nick&gt; as yours.</dd>
+    <dt><code>/msg OhCanada pisgshow [name]</code></dt>
+    <dd data-fr="Afficher un profil : le vôtre, ou celui de &amp;lt;nom&amp;gt;.">Show a profile: yours, or the one of &lt;name&gt;.</dd>
+    <dt><code>/msg OhCanada pisgdel</code></dt>
+    <dd data-fr="Supprimer votre profil. Votre avatar, votre lien et vos pseudos regroupés disparaissent à la prochaine mise à jour.">Delete your profile. Your avatar, link and merged nicks disappear at the next run.</dd>
+    <dt><code>/msg OhCanada pisghelp [command]</code></dt>
+    <dd data-fr="Ce que fait chaque commande.">What each command does.</dd>
+  </dl>
+
+  <h3 data-fr="La façon guidée, dans #pisg">The guided way, in #pisg</h3>
+  <dl class="cmds">
+    <dt><code>!id</code></dt>
+    <dd data-fr="Dans #pisg : le robot vous pose des questions en privé (pseudo, autres pseudos, avatar, sexe, lien). Un op approuve les réponses.">In #pisg: the bot asks you, in private, for your nick, other nicks, avatar, sex and link. An op approves the answers.</dd>
+    <dt><code>!pisg</code></dt>
+    <dd data-fr="Dans #pisg : la liste courte des commandes.">In #pisg: the short list of commands.</dd>
+  </dl>
+
+  <p class="notes2" data-fr="Chaque personne avec au moins 20 lignes a une page personnelle : <code>pisg.online/undernet/u/votrepseudo</code>. Laissez la souris une demi-seconde sur un pseudo pour voir sa carte de profil.">Everyone with at least 20 lines gets a personal page: <code>pisg.online/undernet/u/yournick</code>. Rest the mouse on a nick for half a second to see a profile card.</p>
+</section>
+
+<section id="pisg">
+  <div class="feature">
+    <div>
+      <h2 data-fr="#pisg sur Undernet">#pisg on Undernet</h2>
+      <p data-fr="Le canal du robot. Posez vos questions, signalez un problème, proposez des idées, ou regardez-le travailler. Venez dire bonjour.">The home channel of the bot. Ask questions, report problems, suggest features, or just watch it work. Come say hi.</p>
+      <p id="pisgstats" style="margin-top:10px" data-fr="Ses propres statistiques apparaîtront ici une fois que le robot l'aura enregistré pendant une ou deux mises à jour.">Its own stats will show up on this page once the bot has been logging it for a run or two.</p>
+    </div>
+    <div class="acts">
+      <a class="btn primary" href="irc://irc.undernet.org/pisg" data-fr="Rejoindre #pisg">Join #pisg</a>
+      <a class="btn" id="pisglink" href="/undernet/" hidden data-fr="Stats de #pisg">#pisg stats</a>
+    </div>
+  </div>
+</section>
+
+<section id="channels">
+  <h2 id="listtitle">Top 5 channels</h2>
+  <p class="intro" data-fr="Classés par nombre de lignes. Cherchez pour trouver n'importe quel canal.">Ranked by lines of chat. Search to find any channel.</p>
+  <input class="search" id="q" type="search" placeholder="Search channels…" aria-label="Search channels" autocomplete="off">
+  <div class="listhead"><span id="listcount"></span><span data-fr="Lignes">Lines</span></div>
+  <div id="list"><p class="empty">Loading channels…</p></div>
+  <noscript><p class="empty">This list needs JavaScript. You can still browse <a href="/undernet/">all channels</a>. / Cette liste a besoin de JavaScript.</p></noscript>
+  <p style="margin-top:18px"><a class="btn" href="/undernet/" id="browse">Browse all channels &rarr;</a></p>
+</section>
+
+<footer>
+  <span data-fr="Statistiques produites par <a href='https://github.com/PISG/pisg'>pisg</a>. Hébergé pour la communauté Undernet.">Statistics generated by <a href="https://github.com/PISG/pisg">pisg</a>. Hosted for the Undernet community.</span>
+  <span class="legal"><a href="/undernet/privacy" data-fr="Confidentialité">Privacy</a> &middot; <a href="/undernet/terms" data-fr="Conditions d'utilisation">Terms of use</a> &middot; <a href="/undernet/cookies" data-fr="Témoins et stockage local">Cookies and local storage</a> &middot; <a href="https://github.com/PISG/pisg.online">GitHub</a></span>
+</footer>
+</main>
+
+<script>
+window.PISG_KIT = { root: "/undernet/" };
+</script>
+<script src="/undernet/kit/sitekit.js" defer></script>
+<script>
+(function () {
+  var BASE = "/undernet/";
+  var TOP = 5, MAXHITS = 25;
+  function $(id) { return document.getElementById(id); }
+  function pretty(f) { return String(f).replace(/\.html?$/i, ""); }
+  function safeFile(f) { return typeof f === "string" && /^[\w~.\-]+\.html?$/i.test(f) && f.indexOf("..") === -1; }
+  function whole(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---- language: EN | FR, remembered in the browser only (the same key as every other page of the site) ---- */
+  var LANG = "en";
+  var S = {
+    en: { justNow: "just now", minAgo: "{n} min ago", hAgo: "{n} h ago", dAgo: "{n} days ago", nicks: "{n} nicks", days: "{n} days",
+          updated: "updated {w}", lines: "{n} lines", top: "Top {n} channels", total: "{n} channels in total", results: "Search results",
+          match1: "{n} match", matchN: "{n} matches", none: "No channel matches that. Want it added? ", noneYet: "No channels yet. ",
+          failed: "Couldn't load the channel list. ", browse: "Browse all channels", copy: "Copy", copied: "Copied", select: "Select and copy",
+          spark: "Lines per day, recent weeks", pisgStats: "{n} lines from {m} nicks so far.", tChan: " channels · ", tLines: " lines · ",
+          tWords: " words counted", ph: "Search channels…", loading: "Loading channels…" },
+    fr: { justNow: "à l'instant", minAgo: "il y a {n} min", hAgo: "il y a {n} h", dAgo: "il y a {n} jours", nicks: "{n} pseudos", days: "{n} jours",
+          updated: "mis à jour {w}", lines: "{n} lignes", top: "Top {n} canaux", total: "{n} canaux au total", results: "Résultats de la recherche",
+          match1: "{n} résultat", matchN: "{n} résultats", none: "Aucun canal ne correspond. Vous voulez qu'on l'ajoute ? ", noneYet: "Aucun canal pour l'instant. ",
+          failed: "Impossible de charger la liste des canaux. ", browse: "Voir tous les canaux", copy: "Copier", copied: "Copié", select: "Sélectionnez et copiez",
+          spark: "Lignes par jour, dernières semaines", pisgStats: "{n} lignes de {m} pseudos jusqu'ici.", tChan: " canaux · ", tLines: " lignes · ",
+          tWords: " mots comptés", ph: "Chercher un canal…", loading: "Chargement des canaux…" }
+  };
+  function t(k, v) {
+    var s = S[LANG][k]; if (s === undefined) s = S.en[k];
+    if (v) for (var x in v) s = s.replace("{" + x + "}", v[x]);
+    return s;
+  }
+  function fmt(n) { return Math.round(n).toLocaleString(LANG); }
+  function short(n) { return n >= 1e6 ? (Math.round(n / 1e5) / 10) + "M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : fmt(n); }
+  function norm(s) { s = String(s).replace(/^#+/, "").toLowerCase(); return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s; }
+  function ago(iso) {
+    var d = Date.parse(iso); if (isNaN(d)) return "";
+    var a = Math.round((Date.now() - d) / 1000);
+    if (a < 90) return t("justNow");
+    if (a < 5400) return t("minAgo", { n: Math.round(a / 60) });
+    if (a < 129600) return t("hAgo", { n: Math.round(a / 3600) });
+    return t("dAgo", { n: Math.round(a / 86400) });
+  }
+
+  /* ---- request command builder ---- */
+  var chan = $("chan"), cmd = $("cmdtext");
+  function updateCmd() {
+    var v = chan.value.trim().split(/\s+/)[0] || (LANG === "fr" ? "#votrecanal" : "#yourchannel");
+    if (v.charAt(0) !== "#") v = "#" + v;
+    cmd.textContent = "/msg pisg !request " + v.replace(/[^\w#.~^|=+!-]/g, "");
+  }
+  chan.addEventListener("input", updateCmd);
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = cmd.textContent;
+    function done(ok) { b.textContent = ok ? t("copied") : t("select"); setTimeout(function () { b.textContent = t("copy"); }, 1600); }
+    try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+
+  /* ---- channel list ---- */
+  var chans = [], max = 1, loaded = false, failed = false;
+
+  function row(c, rank) {
+    var r = el("div", "row");
+    r.appendChild(el("div", "rank", String(rank)));
+    var n = el("div", "name"), a = el("a", "", c.name);
+    a.href = BASE + pretty(c.file); n.appendChild(a);
+    var bits = [t("nicks", { n: fmt(c.nicks) }), t("days", { n: fmt(c.days) })];
+    var u = ago(c.updated); if (u) bits.push(t("updated", { w: u }));
+    n.appendChild(el("small", "", bits.join(" · ")));
+    r.appendChild(n);
+    var m = el("div", "metric"), tr = el("div", "track"), f = el("div", "fill");
+    f.style.width = Math.max(2, Math.round(100 * c.lines / max)) + "%"; tr.appendChild(f);
+    m.appendChild(el("div", "big", t("lines", { n: fmt(c.lines) }))); m.appendChild(tr);
+    r.appendChild(m);
+    var sp = el("div", "spark");
+    sp.title = t("spark");
+    if (Array.isArray(c.recent) && c.recent.length) {
+      var rm = 1, i; for (i = 0; i < c.recent.length; i++) rm = Math.max(rm, whole(c.recent[i]));
+      for (i = 0; i < c.recent.length; i++) { var b = el("i"); b.style.height = Math.max(4, Math.round(100 * whole(c.recent[i]) / rm)) + "%"; sp.appendChild(b); }
+    }
+    r.appendChild(sp);
+    return r;
+  }
+
+  function render() {
+    var q = norm($("q").value.trim()), list = $("list");
+    list.textContent = "";
+    if (failed) {
+      var pf = el("p", "empty", t("failed")), af = el("a", "", t("browse")); af.href = BASE; pf.appendChild(af); list.appendChild(pf); return;
+    }
+    if (!loaded) { list.appendChild(el("p", "empty", t("loading"))); return; }
+    var shown;
+    if (!q) {
+      shown = chans.slice(0, TOP);
+      $("listtitle").textContent = t("top", { n: Math.min(TOP, chans.length) });
+      $("listcount").textContent = t("total", { n: chans.length });
+    } else {
+      shown = chans.filter(function (c) { return norm(c.name).indexOf(q) !== -1; });
+      $("listtitle").textContent = t("results");
+      $("listcount").textContent = t(shown.length === 1 ? "match1" : "matchN", { n: shown.length });
+      shown = shown.slice(0, MAXHITS);
+    }
+    if (!shown.length) {
+      var p = el("p", "empty");
+      p.appendChild(document.createTextNode(q ? t("none") : t("noneYet")));
+      p.appendChild(el("code", "", "/msg pisg !request " + (LANG === "fr" ? "#votrecanal" : "#yourchannel")));
+      list.appendChild(p); return;
+    }
+    shown.forEach(function (c, i) { list.appendChild(row(c, i + 1)); });
+  }
+
+  function totals() {
+    var tt = $("totals"); tt.textContent = "";
+    if (!chans.length) return;
+    var lines = 0, words = 0; chans.forEach(function (c) { lines += c.lines; words += c.words; });
+    tt.appendChild(el("b", "", fmt(chans.length)));
+    tt.appendChild(document.createTextNode(t("tChan")));
+    tt.appendChild(el("b", "", short(lines)));
+    tt.appendChild(document.createTextNode(t("tLines")));
+    tt.appendChild(el("b", "", short(words)));
+    tt.appendChild(document.createTextNode(t("tWords")));
+    var me = chans.filter(function (c) { return c.name.toLowerCase() === "#pisg"; })[0];
+    if (me) {
+      $("pisglink").href = BASE + pretty(me.file); $("pisglink").hidden = false;
+      $("pisgstats").textContent = t("pisgStats", { n: fmt(me.lines), m: fmt(me.nicks) });
+    }
+  }
+
+  function load(d) {
+    var raw = d && Array.isArray(d.channels) ? d.channels : [];
+    chans = raw.filter(function (c) { return c && typeof c.name === "string" && safeFile(c.file); }).map(function (c) {
+      return { name: c.name, file: c.file, lines: whole(c.lines), words: whole(c.words), nicks: whole(c.nicks), days: whole(c.days),
+               updated: c.updated, recent: Array.isArray(c.recent) ? c.recent : null };
+    }).sort(function (a, b) { return b.lines - a.lines; });
+    max = chans.length ? Math.max(1, chans[0].lines) : 1;
+    loaded = true;
+    totals(); render();
+  }
+
+  /* ---- applying the language to the page ---- */
+  var marked = Array.prototype.slice.call(document.querySelectorAll("[data-fr]"));
+  marked.forEach(function (n) { n.setAttribute("data-en", n.innerHTML); });
+  function setLang(l, save) {
+    LANG = l === "fr" ? "fr" : "en";
+    document.documentElement.lang = LANG;
+    marked.forEach(function (n) { n.innerHTML = n.getAttribute("data-" + LANG); });
+    Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) {
+      var on = a.getAttribute("data-lang") === LANG;
+      a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    $("q").placeholder = t("ph"); $("q").setAttribute("aria-label", t("ph"));
+    $("copy").textContent = t("copy");
+    $("browse").innerHTML = t("browse") + " &rarr;";
+    document.title = LANG === "fr" ? "pisg.online - statistiques gratuites pour canaux IRC" : "pisg.online - free IRC channel stats";
+    updateCmd(); totals(); render();
+    if (save) { try { localStorage.setItem("pisg-lang", LANG); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); setLang(a.getAttribute("data-lang"), true); });
+  });
+  var stored = null; try { stored = localStorage.getItem("pisg-lang"); } catch (e) {}
+  setLang(stored === "fr" || stored === "en" ? stored : (/^fr/i.test(navigator.language || "") ? "fr" : "en"), false);
+
+  $("q").addEventListener("input", render);
+  fetch(BASE + "channels.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(load)
+    .catch(function () { failed = true; render(); });
+})();
+</script>
+</body>
+</html>

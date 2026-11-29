@@ -72,6 +72,7 @@ files; nothing runs when someone visits. See [docs/ARCHITECTURE.md](docs/ARCHITE
 
 | Path | What |
 | --- | --- |
+| [`site/home.html`](site/home.html) | The page at the domain root (`pisg.online/`): how to ask for a channel, **all the bot commands for statistics and profiles**, the top channels. EN/FR, light/dark. |
 | [`site/index.html`](site/index.html) | Landing page: totals, busiest hours, one row per channel. Reads `channels.json` made by pisg. EN/FR. |
 | [`site/terms.html`](site/terms.html), [`site/cookies.html`](site/cookies.html) | Terms of use and cookie / local storage policy, FR and EN, same style as the privacy page. |
 | [`site/privacy.html`](site/privacy.html) | The privacy policy page (FR and EN in one file), written for Quebec's Law 25. **Rewrite it for your own site.** |
