@@ -1,0 +1,76 @@
+# pisg.cfg for a multi-channel, bilingual statistics site (the pisg.online setup, without the people).
+# Needs PISG 1.0a or newer from https://github.com/PISG/pisg
+#   Lang="EN,FR"  one page per language: English keeps its URL, French goes in fr/
+#   SiteName      name in the top bar          PrivacyUrl  link to your policy at the foot of every page ("" = none)
+
+# ---- the site -----------------------------------------------------------------------------------------
+<set ColorScheme="modern">
+<set Lang="EN,FR">
+<set SiteName="example.org">
+<set PrivacyUrl="privacy">
+<set HomeLink="index.html">
+<set Charset="utf-8">
+<set TimeOffset="-5">
+
+# ---- what the pages show ------------------------------------------------------------------------------
+<set DailyActivity="31">
+<set ActiveNicks="20">
+<set ActiveNicks2="20">
+<set ShowWpl="1">
+<set ShowCpl="1">
+<set ShowWords="1">
+<set ShowLineTime="1">
+<set ShowLastSeen="1">
+<set ShowMostActiveByHour="1">
+<set ShowMostActiveByHourGraph="1">
+<set NickTracking="1">
+<set TopicHistory="10">
+<set MinQuote="5">
+<set MaxQuote="40">
+# Image hosts whose links are not worth listing
+<set BadUrls="imgur.com postimg.cc gyazo.com prnt.sc catbox.moe">
+
+# ---- avatars: host them yourself, nothing is loaded from a third party --------------------------------
+<set PicWidth="55">
+<set PicHeight="55">
+<set DefaultPic="/pisg/img/basic.png">
+
+# ---- bots, so they stay out of the rankings -----------------------------------------------------------
+<user nick="MyBot" alias="MyBot- MyBot_" pic="/pisg/img/bot.png" sex="b">
+
+# ---- people: each person you define here wins over the automatic merging ------------------------------
+# <user nick="Alice" alias="Alice- Alice_" pic="/pisg/img/alice.png" sex="f" link="https://example.org/alice">
+
+# ---- files written by tools, included in this order ---------------------------------------------------
+# users.cfg: profiles people set themselves
+<include="/home/USER/pisg/users.cfg">
+# aliases.auto.cfg: scripts/pisg-autoalias.py, nicks that share an authenticated host
+<include="/home/USER/pisg/aliases.auto.cfg">
+# profiles.cfg: approved with !id (pisg-eggdrop)
+<include="/srv/pisg/profiles.cfg">
+# optout.cfg: people who asked to be left out (see optout.cfg.example)
+<include="/home/USER/pisg/optout.cfg">
+
+# ---- channels -----------------------------------------------------------------------------------------
+# A channel the bot logs itself (Eggdrop format):
+<channel="#mychannel">
+  Logfile="/srv/pisg/logs/mychannel.log"
+  Format="eggdrop"
+  Network="Undernet"
+  OutputFile="/home/USER/pisg/output/mychannel.html"
+</channel>
+
+# A channel logged by ZNC (one YYYY-MM-DD.log per day, energymech format):
+<channel="#zncchannel">
+  LogDir="/home/USER/znc-logs/zncchannel/"
+  Format="energymech"
+  Network="Undernet"
+  OutputFile="/home/USER/pisg/output/zncchannel.html"
+</channel>
+
+# Channels people asked for through the bot (pisg-eggdrop writes this file)
+<include="/srv/pisg/channels.auto.cfg">
+
+# Day / week / month / year and archive pages of every channel above (scripts/pisg-periods.py writes this file;
+# keep it LAST so it sees every channel)
+<include="/home/USER/pisg/periods.auto.cfg">

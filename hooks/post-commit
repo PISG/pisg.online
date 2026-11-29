@@ -1,0 +1,4 @@
+#!/bin/sh
+# Every commit of the website repository is announced in #pisg as [example.org] <subject>.
+dir=$(git rev-parse --show-toplevel)
+"$dir/scripts/site-announce.sh" "$(git log -1 --format=%s)" || true

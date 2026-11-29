@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Confidentialité / Privacy - pisg.online</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #171b21; --muted: #59626d; --line: #e0e3e8; --line2: #c6ccd4; --hover: #eceff3; --mark: #2a78d6;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1318; --surface: #171c23; --fg: #e8ebef; --muted: #98a2ae; --line: #252c35; --line2: #38414c; --hover: #1b2129; --mark: #3987e5; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 18px 20px 60px; }
+a { color: var(--mark); }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.top a.home { font: 700 15px var(--mono); color: var(--fg); text-decoration: none; }
+.langs { display: flex; }
+.langs a { padding: 5px 10px; font: 600 13px/1 var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--fg); border: 1px solid var(--line2); }
+.langs a:first-child { border-radius: 6px 0 0 6px; border-right-width: 0; }
+.langs a:last-child { border-radius: 0 6px 6px 0; }
+.langs a.active { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+h1 { margin: 6px 0 4px; font: 700 clamp(24px, 4.4vw, 36px)/1.15 var(--mono); letter-spacing: -.03em; }
+h2 { margin: 34px 0 6px; font: 700 19px/1.3 var(--mono); letter-spacing: -.02em; }
+.updated { color: var(--muted); margin: 0 0 14px; }
+.box { margin: 14px 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--mark); border-radius: 8px; }
+ul { padding-left: 22px; } li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+code { font-family: var(--mono); font-size: .92em; background: var(--surface); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line2); color: var(--muted); font-size: 14px; }
+.js article:not(.on) { display: none; }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a class="home" href="./">pisg.online</a>
+  <div class="langs" id="langs" role="group" aria-label="Language / Langue">
+    <a href="#en" data-lang="en" lang="en">EN</a><a href="#fr" data-lang="fr" lang="fr">FR</a>
+  </div>
+</div>
+
+<article id="fr" lang="fr" class="on">
+<h1>Politique de confidentialité</h1>
+<p class="updated">Dernière mise à jour : 28 novembre 2026</p>
+
+<div class="box"><strong>En bref.</strong> Les canaux IRC suivis par le robot <code>pisg</code> sont des clavardages textuels. Le robot enregistre ce qui s'y dit et s'en sert <strong>uniquement</strong> pour produire des statistiques, qui sont <strong>publiques</strong>. Les enregistrements ne sont jamais partagés autrement, ne sont pas vendus et ne servent à aucune publicité. Ils sont conservés sans limite de durée. Ce site n'utilise ni témoins (cookies), ni analytique, ni service tiers.</div>
+
+<h2>1. Qui est responsable</h2>
+<p>Le service est exploité à titre personnel, sans but lucratif, par <strong>Seb</strong> (pseudo IRC « Seb »), qui agit aussi comme <strong>responsable de la protection des renseignements personnels</strong>. Pour toute question ou demande : message privé à <code>Seb</code> sur le réseau IRC Undernet, ou message dans le canal <code>#pisg</code>.</p>
+
+<h2>2. Quels renseignements sont recueillis</h2>
+<table>
+<tr><th>Source</th><th>Renseignements</th></tr>
+<tr><td><strong>Journaux des canaux</strong> (robots IRC présents dans les canaux, notamment <code>pisg</code>)</td><td>Date et heure, pseudo, texte des messages et des actions (<code>/me</code>), sujets du canal, modes, expulsions (qui a expulsé qui, et le motif), changements de pseudo. Pour les arrivées et départs : l'identifiant et le nom d'hôte fournis par le réseau (<code>identifiant@hôte</code>), qui peuvent révéler votre fournisseur d'accès, votre région, voire votre adresse IP. Ce que vous écrivez dans un canal est déjà visible par toutes les personnes qui s'y trouvent.</td></tr>
+<tr><td><strong>Profil facultatif</strong> (commandes <code>!id</code> et <code>pisginfo</code>)</td><td>Pseudo, pseudos regroupés, sexe, adresse d'une image, lien ou courriel, compte du propriétaire du profil. Rien de cela n'est recueilli sans que vous le demandiez.</td></tr>
+<tr><td><strong>Visite du site</strong></td><td>Adresse IP, date, page demandée et navigateur, dans les journaux d'accès du serveur web, conservés environ <strong>14 jours</strong> puis supprimés. Aucun témoin. Votre choix de langue est gardé dans votre navigateur seulement (<code>localStorage</code>) et ne nous est jamais envoyé.</td></tr>
+</table>
+
+<h2>3. Pourquoi (fins)</h2>
+<p>Un seul but : produire les statistiques publiques des canaux (activité, heures de pointe, qui parle à qui, mots les plus utilisés, etc.) et les pages d'archives. Aucune autre utilisation, aucun profilage, aucune décision automatisée à votre sujet, aucune publicité, aucune vente.</p>
+
+<h2>4. Ce qui est publié</h2>
+<p>Les pages de <a href="./">pisg.online/undernet</a> sont <strong>publiques</strong>. Elles montrent des pseudos, des nombres de lignes et de mots, des heures d'activité, des relations (qui parle à qui), des citations tirées de messages, des mots et liens fréquents, les sujets des canaux et les expulsions. <strong>Elles ne montrent pas</strong> les <code>identifiant@hôte</code>. Les pages peuvent être indexées par des moteurs de recherche. Les statistiques sont cumulatives : elles restent en ligne et sont recalculées toutes les 3 heures.</p>
+<p><strong>Pages personnelles</strong> (<code>pisg.online/undernet/u/pseudo</code>) : toute personne ayant écrit au moins 20 lignes a une page qui regroupe ses pseudos (y compris ceux qui partagent un même compte Undernet authentifié) : nombre de lignes et de mots, jours actifs, première et dernière apparition, activité par heure et par mois, canaux fréquentés. La page ne <strong>nomme</strong> que les pseudos que la personne a elle-même déclarés (profil), jamais ceux regroupés automatiquement, et n'affiche aucun hôte ni message. Elle porte la directive <code>noindex</code> et il n'existe pas de liste de ces pages. Pour retirer la vôtre, demandez le retrait des statistiques (section 7) : la page disparaît au calcul suivant.</p>
+<p><strong>Ajout d'un canal :</strong> le robot ne rejoint un canal qu'après approbation manuelle d'un opérateur, à la suite d'une demande <code>!request</code>.</p>
+
+<h2>5. Communication à des tiers et hors Québec</h2>
+<ul>
+<li>Les journaux ne sont <strong>jamais partagés</strong>, sauf sous forme de statistiques publiques (section 4).</li>
+<li>Hébergement : serveur chez <strong>Amazon Web Services, aux États-Unis (région Ohio)</strong>. Vos renseignements sont donc conservés et traités hors Québec. Ils sont limités à ce qui est nécessaire (journaux et pages) ; l'accès au serveur se fait par clé chiffrée et il est réservé à l'administration.</li>
+<li>Ce site ne charge aucun script, police ni image provenant d'un tiers. Seule exception : si <em>vous</em> choisissez une image de profil hébergée ailleurs, votre navigateur la charge depuis cet hébergeur quand on affiche votre profil.</li>
+</ul>
+
+<h2>6. Conservation</h2>
+<ul>
+<li><strong>Journaux des canaux</strong> : conservés <strong>sans limite de durée</strong>, car les statistiques sont cumulatives et l'historique fait partie du service. Ils sont conservés sur le serveur d'hébergement et ne sont lisibles que par les comptes d'administration du serveur et des robots.</li>
+<li><strong>Copies de travail</strong> (découpes par jour, semaine, mois) : recréées à chaque calcul.</li>
+<li><strong>Profil</strong> : jusqu'à ce que vous le supprimiez (<code>pisgdel</code>).</li>
+<li><strong>Journaux d'accès web</strong> : environ 14 jours.</li>
+</ul>
+
+<h2>7. Vos droits</h2>
+<p>Vous pouvez demander, en écrivant à la personne responsable (section 1) :</p>
+<ul>
+<li>de savoir si nous détenons des renseignements sur vous et d'en recevoir une copie, dans un format structuré et couramment utilisé (accès et portabilité) ;</li>
+<li>de faire corriger un renseignement inexact (rectification) ;</li>
+<li><strong>de ne plus apparaître dans les statistiques publiques</strong> : votre pseudo (et ses variantes) est ajouté à une liste d'exclusion ; vos messages ne comptent plus et disparaissent de toutes les pages au calcul suivant, au plus tard 3 heures plus tard (cessation de la diffusion) ;</li>
+<li>de faire supprimer ou rendre anonymes vos lignes dans les journaux conservés, ou de demander de cesser la diffusion ou la désindexation de vos renseignements : chaque demande est examinée ;</li>
+<li>de retirer votre consentement pour votre profil facultatif : <code>pisgdel</code> dans le canal supprime votre profil.</li>
+</ul>
+<p>Nous répondons dans un délai maximal de <strong>30 jours</strong>. Si la réponse ne vous satisfait pas, vous pouvez porter plainte auprès de la <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>.</p>
+
+<h2>8. Sécurité et incidents</h2>
+<p>Accès au serveur par clé SSH, pages servies en HTTPS, aucun script tiers, politique de sécurité de contenu et droits de lecture des journaux limités aux comptes d'administration et des robots. Si un incident de confidentialité présente un risque de préjudice sérieux, nous avisons la Commission d'accès à l'information et les personnes touchées, et nous tenons un registre des incidents.</p>
+
+<h2>9. Mineurs</h2>
+<p>Le service n'est pas destiné aux enfants de moins de 14 ans. Si vous êtes le parent ou le tuteur d'un enfant de moins de 14 ans dont les renseignements figurent ici, écrivez-nous (section 1) et nous les retirerons.</p>
+
+<h2>10. Modifications</h2>
+<p>Cette politique peut changer ; la date en haut de page indique la dernière mise à jour.</p>
+</article>
+
+<article id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="updated">Last updated: 28 November 2026</p>
+
+<div class="box"><strong>In short.</strong> The IRC channels followed by the <code>pisg</code> bot are text chats. The bot records what is said there and uses it <strong>only</strong> to produce statistics, which are <strong>public</strong>. The records are never shared in any other way, never sold, and never used for advertising. They are kept with no time limit. This site uses no cookies, no analytics and no third-party service.</div>
+
+<h2>1. Who is responsible</h2>
+<p>The service is run personally, without profit, by <strong>Seb</strong> (IRC nick “Seb”), who is also the <strong>person in charge of the protection of personal information</strong>. For any question or request: private message <code>Seb</code> on the Undernet IRC network, or write in the <code>#pisg</code> channel.</p>
+
+<h2>2. What information is collected</h2>
+<table>
+<tr><th>Source</th><th>Information</th></tr>
+<tr><td><strong>Channel logs</strong> (IRC bots sitting in the channels, notably <code>pisg</code>)</td><td>Date and time, nick, text of messages and actions (<code>/me</code>), channel topics, modes, kicks (who kicked whom, and the reason), nick changes. For joins and parts: the ident and host name given by the network (<code>ident@host</code>), which can reveal your internet provider, your region, even your IP address. What you write in a channel is already visible to everyone in it.</td></tr>
+<tr><td><strong>Optional profile</strong> (<code>!id</code> and <code>pisginfo</code> commands)</td><td>Nick, merged nicks, sex, an image address, a link or e-mail address, the account that owns the profile. None of it is collected unless you ask.</td></tr>
+<tr><td><strong>Visiting the site</strong></td><td>IP address, date, page requested and browser, in the web server's access logs, kept about <strong>14 days</strong> and then deleted. No cookies. Your language choice is kept in your browser only (<code>localStorage</code>) and is never sent to us.</td></tr>
+</table>
+
+<h2>3. Why (purposes)</h2>
+<p>One purpose: to produce the public statistics of the channels (activity, busiest hours, who talks to whom, most-used words, and so on) and the archive pages. No other use, no profiling, no automated decision about you, no advertising, no sale.</p>
+
+<h2>4. What is published</h2>
+<p>The pages at <a href="./">pisg.online/undernet</a> are <strong>public</strong>. They show nicks, numbers of lines and words, hours of activity, relationships (who talks to whom), quotes taken from messages, frequent words and links, channel topics and kicks. They <strong>do not show</strong> <code>ident@host</code>. Search engines may index the pages. The statistics are cumulative: they stay online and are recalculated every 3 hours.</p>
+<p><strong>Personal pages</strong> (<code>pisg.online/undernet/u/nick</code>): anyone who has written at least 20 lines has a page that groups their nicks (including those sharing the same authenticated Undernet account): lines and words, active days, first and last seen, activity by hour and by month, channels. The page only <strong>names</strong> the nicks the person declared themself (profile), never those merged automatically, and shows no host and no message. It carries <code>noindex</code> and there is no list of these pages. To remove yours, ask for removal from the statistics (section 7): the page disappears at the next update.</p>
+<p><strong>Adding a channel:</strong> the bot joins a channel only after an operator approves it by hand, following a <code>!request</code>.</p>
+
+<h2>5. Disclosure to third parties and outside Québec</h2>
+<ul>
+<li>The logs are <strong>never shared</strong>, except as public statistics (section 4).</li>
+<li>Hosting: a server at <strong>Amazon Web Services, in the United States (Ohio region)</strong>. Your information is therefore stored and processed outside Québec. It is limited to what is needed (logs and pages); access to the server is by encrypted key and restricted to administration.</li>
+<li>This site loads no script, font or image from a third party. One exception: if <em>you</em> choose a profile picture hosted elsewhere, your visitors' browsers load it from that host when your profile is shown.</li>
+</ul>
+
+<h2>6. Retention</h2>
+<ul>
+<li><strong>Channel logs</strong>: kept <strong>with no time limit</strong>, because the statistics are cumulative and the history is part of the service. They stay on the hosting server and can be read only by the server's administration and bot accounts.</li>
+<li><strong>Working copies</strong> (day, week and month cuts): recreated at every run.</li>
+<li><strong>Profile</strong>: until you delete it (<code>pisgdel</code>).</li>
+<li><strong>Web access logs</strong>: about 14 days.</li>
+</ul>
+
+<h2>7. Your rights</h2>
+<p>You can ask the person in charge (section 1):</p>
+<ul>
+<li>whether we hold information about you and to receive a copy, in a structured, commonly used format (access and portability);</li>
+<li>to correct inaccurate information (rectification);</li>
+<li><strong>to stop appearing in the public statistics</strong>: your nick (and its variants) is added to an exclusion list; your messages no longer count and disappear from every page at the next run, within 3 hours at most (ceasing dissemination);</li>
+<li>to have your lines deleted or anonymised in the stored logs, or to ask to stop the dissemination or de-index your information: each request is examined;</li>
+<li>to withdraw your consent for your optional profile: <code>pisgdel</code> in the channel deletes it.</li>
+</ul>
+<p>We answer within <strong>30 days</strong>. If the answer does not satisfy you, you may complain to the <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>.</p>
+
+<h2>8. Security and incidents</h2>
+<p>Server access by SSH key, pages served over HTTPS, no third-party scripts, a content security policy, and log read access limited to administration and bot accounts. If a confidentiality incident presents a risk of serious harm, we notify the Commission d'accès à l'information and the people concerned, and we keep an incident register.</p>
+
+<h2>9. Minors</h2>
+<p>The service is not meant for children under 14. If you are the parent or guardian of a child under 14 whose information appears here, write to us (section 1) and we will remove it.</p>
+
+<h2>10. Changes</h2>
+<p>This policy may change; the date at the top shows the last update.</p>
+</article>
+
+<footer><a href="./">pisg.online/undernet</a></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var KEY = "pisg-lang", root = document.documentElement;
+  var lang = location.hash === "#en" ? "en" : location.hash === "#fr" ? "fr" : "";
+  try { lang = lang || localStorage.getItem(KEY) || ""; } catch (e) {}
+  if (lang !== "en" && lang !== "fr") lang = /^fr/i.test(navigator.language || "") ? "fr" : "en";
+  function show(l, save) {
+    root.classList.add("js"); root.lang = l;
+    ["fr", "en"].forEach(function (k) { document.getElementById(k).classList.toggle("on", k === l); });
+    Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) { a.classList.toggle("active", a.getAttribute("data-lang") === l); });
+    if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#langs a"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); show(a.getAttribute("data-lang"), true); });
+  });
+  show(lang, false);
+})();
+</script>
+</body>
+</html>

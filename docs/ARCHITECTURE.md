@@ -1,0 +1,106 @@
+# Architecture
+
+Everything is generated ahead of time. A visitor only ever downloads static files, so the site is fast and cheap, and
+a bug in a generator can never be triggered from the web.
+
+```mermaid
+sequenceDiagram
+    participant cron
+    participant alias as pisg-autoalias.py
+    participant per as pisg-periods.py
+    participant pisg as ./pisg
+    participant users as pisg-users.py
+    participant web as Apache
+    cron->>alias: every 3 h (flock)
+    alias->>alias: nicks with the same authenticated host become one person
+    alias-->>cron: aliases.auto.cfg
+    cron->>per: cut every channel log into periods
+    per-->>cron: slices/, periods.auto.cfg, periods.json, archive.json
+    cron->>pisg: read pisg.cfg (+ includes)
+    pisg-->>web: output/<channel>[-period].html and output/fr/…
+    cron->>users: one pass over every log
+    users-->>web: output/u/<nick>.html
+```
+
+## Pages and URLs
+
+| Page | File | URL |
+| --- | --- | --- |
+| Landing | `output/index.html` | `/pisg/` |
+| Channel, whole history | `output/<chan>.html` | `/pisg/<chan>` |
+| Rolling period | `output/<chan>-day\|week\|month\|year.html` | `/pisg/<chan>-week` |
+| Archive month | `output/<chan>-2026-10.html` | `/pisg/<chan>-2026-10` |
+| Archive ISO week | `output/<chan>-2026-W47.html` | `/pisg/<chan>-2026-W47` |
+| Archive year | `output/<chan>-2026.html` | `/pisg/<chan>-2026` |
+| French copy of any of the above | `output/fr/<same>.html` | `/pisg/fr/<same>` |
+| Person | `output/u/<nick>.html` | `/pisg/u/<Nick>` (case does not matter) |
+| Policy | `output/privacy.html` | `/pisg/privacy` |
+
+Apache hides `.html` and trailing slashes, and serves `/fr/` and `/u/` with a few rewrite rules
+([`config/apache.conf.example`](../config/apache.conf.example)).
+
+A channel name becomes a file name with a fixed rule: lowercase, `a-z 0-9 _ -` kept, anything else as `~hex`
+(`#C++` → `c~2b~2b`, `dark\side` → `dark~5cside`). Pages, links and the Apache rule all use the same rule, which is why
+special characters in nicks work in URLs.
+
+## Periods
+
+pisg has no notion of "last week", so the periods are made by **cutting the logs first**:
+
+* **Rolling pages** (`-day`, `-week`, `-month`, `-year`) are the last 24 h / 7 / 30 / 365 days and are rewritten on
+  every run.
+* **Archive pages** exist for every finished calendar month (from the first one in the log), every finished year, and
+  the last 12 finished ISO weeks. They are written **once** and never rewritten, so a run only pays for what is new.
+  `scripts/pisg-periods.py --rebuild-archive` writes them all again, after a change of the layout or the translations.
+* A period with no line in it gets no page, and an old rolling page for it is deleted so it cannot show stale numbers.
+* Eggdrop logs carry the day in a `--- Sun Nov 29 2026` line at midnight (the day is space-padded: `Nov  1`). ZNC logs
+  carry it in the file name, so for ZNC channels a rolling period is made of **whole days**: "day" is today and yesterday.
+
+`periods.json` lists the rolling pages that exist and `archive.json` the archives; the top bar reads them to enable
+only the buttons that lead somewhere.
+
+## Languages
+
+`<set Lang="EN,FR">` makes pisg generate each page twice with its own translation tables. English keeps its URL;
+French goes into `fr/`. The choice is stored in the browser (`localStorage["pisg-lang"]`), and a first visit from a
+French browser is sent to the French page. No cookie is involved.
+
+## Personal pages
+
+`scripts/pisg-users.py` reads the same `Logfile` / `LogDir` blocks as pisg, once, and keeps per person: lines, words,
+characters, hours, months, active days, first and last day, lines per channel. Who is who comes from the `<user>` lines
+of `pisg.cfg` and its includes, so `Nick`, `Nick-` and `Nick_` are one person.
+
+Rules the script follows:
+
+* at least **20 lines** to get a page; there is no index of the pages;
+* `noindex` on every page;
+* **no hostmask and no message text** is written;
+* only nicks the person **declared** (profile, `pisg.cfg`, `users.cfg`) are listed as "also known as". Nicks merged from
+  an authenticated host are counted but never named;
+* `ignore="Y"` people and bots get no page, and an old page is deleted at the next run;
+* a profile picture is only shown when it is hosted on the site itself.
+
+On a 100 MB log set it writes about a thousand pages in under five seconds.
+
+## Eggdrop side
+
+| Script | Job |
+| --- | --- |
+| [`pisg-service.tcl`](https://github.com/PISG/pisg-eggdrop) | `!request` → queue → `!approve` → join, log, write `channels.auto.cfg` |
+| [`pisg-id.tcl`](https://github.com/PISG/pisg-eggdrop) | `!id` profiles, approved by ops |
+| [`pisg-github.tcl`](https://github.com/PISG/pisg-eggdrop) | `[PISG]` lines from GitHub |
+| [`pisg-site-notes.tcl`](../bot/pisg-site-notes.tcl) | `[pisg.online]` lines from this repository's commits |
+
+## Security headers
+
+```
+Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline';
+                         script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self';
+                         form-action 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+```
+
+`img-src https:` is there only because people may choose a profile picture hosted elsewhere. Remove `https:` if you
+host every picture yourself.

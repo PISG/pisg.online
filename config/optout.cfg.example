@@ -1,0 +1,5 @@
+# People who asked to be left out of the public statistics. pisg reads this file on every run
+# (<include="/home/USER/pisg/optout.cfg"> in pisg.cfg): the person, and every nick in alias=, disappears from the
+# pages and gets no personal page at the next run (within 3 hours).
+#
+# <user nick="ExampleNick" alias="ExampleNick_ ExampleNick- Example*" ignore="Y">
