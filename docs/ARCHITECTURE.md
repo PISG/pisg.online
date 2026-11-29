@@ -67,9 +67,13 @@ French browser is sent to the French page. No cookie is involved.
 
 ## Personal pages
 
-`scripts/pisg-users.py` reads the same `Logfile` / `LogDir` blocks as pisg, once, and keeps per person: lines, words,
-characters, hours, months, active days, first and last day, lines per channel. Who is who comes from the `<user>` lines
-of `pisg.cfg` and its includes, so `Nick`, `Nick-` and `Nick_` are one person.
+`scripts/pisg-users.py` reads the same `Logfile` / `LogDir` blocks as pisg, once, and keeps per person only counts: lines, words,
+characters, hours, a week-by-hour grid, months, lines per active day, first and last day, lines per channel, questions,
+links, smileys, actions, shouting lines, the longest line, and how often their lines start with another person's nick.
+From those the page draws a 12-month calendar, heatmaps, charts, streaks, the rank in each channel and a few badges.
+Who is who comes from the `<user>` lines of `pisg.cfg` and its includes, so `Nick`, `Nick-` and `Nick_` are one person.
+Nick changes (`A -> B`) are replayed per channel exactly like pisg's `NickTracking`, so the name on a channel page
+is the name of the personal page.
 
 Rules the script follows:
 
@@ -81,7 +85,7 @@ Rules the script follows:
 * `ignore="Y"` people and bots get no page, and an old page is deleted at the next run;
 * a profile picture is only shown when it is hosted on the site itself.
 
-On a 100 MB log set it writes about a thousand pages in under five seconds.
+On a 100 MB log set it writes about a thousand pages in about ten seconds.
 
 ## Eggdrop side
 
