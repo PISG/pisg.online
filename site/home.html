@@ -302,14 +302,14 @@ footer .legal { display: block; margin-top: 6px; }
           failed: "Couldn't load the channel list. ", browse: "Browse all channels", copy: "Copy", copied: "Copied", select: "Select and copy",
           spark: "Lines per day, recent weeks", pisgStats: "{n} lines from {m} nicks so far.", ph: "Search channels…", loading: "Loading channels…",
           busiestHour: "Busiest hour: {h} ({p} of all lines)", busiestDay: "Busiest day of the week: {d}", peakDay: "Peak: {n} lines on {d}", avg: "{n} lines a day on average",
-          chans: "{n} channels", perHour: "{n} lines", live: "Live statistics, refreshed every 3 hours", liveAt: "Live statistics, updated {w}" },
+          chan1: "{n} channel", chans: "{n} channels", perHour: "{n} lines", live: "Live statistics, refreshed every 3 hours", liveAt: "Live statistics, updated {w}" },
     fr: { justNow: "à l'instant", minAgo: "il y a {n} min", hAgo: "il y a {n} h", dAgo: "il y a {n} jours", nicks: "{n} pseudos", days: "{n} jours",
           updated: "mis à jour {w}", lines: "{n} lignes", top: "Top {n} canaux", total: "{n} canaux au total", results: "Résultats de la recherche",
           match1: "{n} résultat", matchN: "{n} résultats", none: "Aucun canal ne correspond. Vous voulez qu'on l'ajoute ? ", noneYet: "Aucun canal pour l'instant. ",
           failed: "Impossible de charger la liste des canaux. ", browse: "Voir tous les canaux", copy: "Copier", copied: "Copié", select: "Sélectionnez et copiez",
           spark: "Lignes par jour, dernières semaines", pisgStats: "{n} lignes de {m} pseudos jusqu'ici.", ph: "Chercher un canal…", loading: "Chargement des canaux…",
           busiestHour: "Heure de pointe : {h} ({p} de toutes les lignes)", busiestDay: "Jour le plus actif de la semaine : {d}", peakDay: "Pic : {n} lignes le {d}", avg: "{n} lignes par jour en moyenne",
-          chans: "{n} canaux", perHour: "{n} lignes", live: "Statistiques en direct, mises à jour toutes les 3 heures", liveAt: "Statistiques en direct, mises à jour {w}" }
+          chan1: "{n} canal", chans: "{n} canaux", perHour: "{n} lignes", live: "Statistiques en direct, mises à jour toutes les 3 heures", liveAt: "Statistiques en direct, mises à jour {w}" }
   };
   function t(k, v) {
     var s = S[LANG][k]; if (s === undefined) s = S.en[k];
@@ -403,7 +403,7 @@ footer .legal { display: block; margin-top: 6px; }
       var bw = el("span", "bd-row");
       (p.b || []).forEach(function (id) { var k2 = window.PISG_KIT && window.PISG_KIT.badge ? window.PISG_KIT.badge(id, true) : null; if (k2) bw.appendChild(k2); });
       if (bw.childNodes.length) n.appendChild(bw);
-      n.appendChild(el("small", "", t("chans", { n: p.ch })));
+      n.appendChild(el("small", "", t(p.ch === 1 ? "chan1" : "chans", { n: p.ch })));
       var v = el("span", "v", fmt(p.lines)), tr = el("span", "t"), f = el("b"); f.style.width = Math.max(3, Math.round(100 * p.lines / tmax)) + "%"; tr.appendChild(f);
       li.appendChild(r); li.appendChild(n); li.appendChild(v); li.appendChild(tr); list.appendChild(li);
     });
